@@ -1,0 +1,100 @@
+name: Daily code quality
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'source/**'
+      - 'tools/code_quality/**'
+      - '.github/workflows/code-quality.yml'
+  pull_request:
+    paths:
+      - 'tools/code_quality/**'
+      - '.github/workflows/code-quality.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-quality-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test collector and approval policy
+        run: python -m unittest discover -s tools/code_quality -p 'test_*.py' -v
+
+  publish:
+    needs: test
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect history and update Markdown dashboard
+        run: python tools/code_quality/collect.py
+      - name: Add workflow summary
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          data = json.loads(Path("docs/code-quality/latest.json").read_text())
+          metrics = data["metrics"]
+          repository = os.environ["GITHUB_REPOSITORY"]
+          branch = os.environ["DEFAULT_BRANCH"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(
+                  f"## Daily code quality: {data['date']}\n\n"
+                  f"- Generic code: {metrics['generic_pct']}%\n"
+                  f"- Flag-controlled code: {metrics['flag_pct']}%\n"
+                  f"- Flag uses / unique candidates: {metrics['flag_uses']} / {metrics['unique_flags']}\n\n"
+                  f"[Markdown dashboard](https://github.com/{repository}/blob/{branch}/docs/code-quality/README.md)\n"
+              )
+          PY
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: code-quality-report
+          path: |
+            docs/code-quality/
+            tools/code_quality/flags.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Commit updated metrics
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/code-quality/README.md docs/code-quality/history.json \
+            docs/code-quality/latest.json docs/code-quality/history.svg tools/code_quality/flags.json
+          if git diff --cached --quiet; then
+            echo "Metrics are already up to date."
+            exit 0
+          fi
+          git commit -m "chore: update daily code-quality metrics"
+          git push origin "HEAD:$DEFAULT_BRANCH"

@@ -1,0 +1,474 @@
+{
+  "flags": {
+    "AUTOWAN_ENABLE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "CISCO_CONFIG_DHCPV6_PREFIX_DELEGATION": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "CORE_NET_LIB": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "COSA_DHCPV4_ROLLBACK_TEST": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "COSA_DHCPV6_ROLLBACK_TEST": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "DHCPV6_PREFIX_FIX": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "DUID_UUID_ENABLE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "DYNAMIC_CONFIGURE_PPP_LOWERLAYER": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "ENABLE_FEATURE_TELEMETRY2_0": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "ENABLE_SD_NOTIFY": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "ENABLE_WANMODECHANGE_NOREBOOT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_464XLAT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_802_1P_COS_MARKING": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_DSLITE_V2": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_DSLITE_V2_DUALSTACK_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_IPOE_HEALTH_CHECK": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_MAPE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_MAPT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_MAPT_DEBUG": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_RDKB_AUTO_PORT_SWITCH": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_RDKB_DHCP_MANAGER": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_RDKB_INTER_DEVICE_MANAGER": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_RDKB_LED_MANAGER": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_SUPPORT_MAPT_NAT46": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "FEATURE_TAD_HEALTH_CHECK": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "INCLUDE_BREAKPAD": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "INTEL_PUMA7": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "IPOE_HEALTH_CHECK_LAN_SYNC_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "IVI_KERNEL_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "IVI_MULTI_BRIDGE_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "LAN_MGR_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "LTE_USB_FEATURE_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "MAPT_NAT46_FTP_ACTIVE_MODE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "MAPT_UNIFICATION_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "MULTILAN_FEATURE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "NAT46_KERNEL_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "NTP_STATUS_SYNC_EVENT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "RBUS_BUILD_FLAG_ENABLE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "RBUS_WAN_IP": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "RDKB_EXTENDER_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "SNMPV3_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "WAN_DB_USAGE_BY_SYSCFG": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "WAN_ENABLE_STANDBY": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "WAN_FAILOVER_SUPPORTED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "WAN_MANAGER_SELECTION_SCAN_TIMEOUT_DISABLE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "WAN_MANAGER_UNIFICATION_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_BCI_FEATURE_REQ": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_BUILD_ANDROID": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_CBR2_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_CBR_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_COSA_BCM_ARM_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_COSA_BCM_MIPS_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_COSA_INTEL_XB3_ARM_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_COSA_QCA_ARM_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_COSA_SIM_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_DEBUG": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_DT_WAN_Manager_Enable_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_HUB4_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_PLATFORM_RASPBERRYPI_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_RDKB_GLOBAL_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_SCER11BEL_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_SR213_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_WNXL11BWL_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_XB6_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "_XF3_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
+    "__GNUC__": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    }
+  },
+  "schema_version": 1
+}

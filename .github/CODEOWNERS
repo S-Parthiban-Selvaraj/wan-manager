@@ -3,3 +3,6 @@
 # @org/actor will be requested for
 # review when someone opens a pull request.
 *       @rdkcentral/wanmanager-maintainers
+
+# The fork owner confirms flag classification and acceptance.
+/tools/code_quality/flags.json @S-Parthiban-Selvaraj

@@ -1,5 +1,13 @@
 # RdkWanManager
 
+## Daily code-quality report
+
+[View the Markdown dashboard](docs/code-quality/README.md) for source-only build
+flag usage, generic/conditional code percentages, a one-year daily backfill,
+owner-reviewed flag classifications, and high/low file-change frequency.
+[Methodology and owner approval](docs/code-quality/methodology.md) explain the
+daily GitHub Action, exclusions, counting rules, and suggested next metrics.
+
 **These are the mission objectives of the WAN Manager architecture:**
 ===================================================================
 

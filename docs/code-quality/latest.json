@@ -1,0 +1,5866 @@
+{
+  "commit": "dee5055d10c453c9bdafc9cb8b52f9f21c245209",
+  "date": "2026-12-31",
+  "files": [
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 128
+      },
+      "churn": {
+        "added_365d": 6,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-06-18"
+      },
+      "flag_loc": 128,
+      "flag_pct": 33.42,
+      "flag_uses": 3,
+      "flags": {
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 1,
+        "WAN_FAILOVER_SUPPORTED": 1,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 1
+      },
+      "generic_loc": 255,
+      "generic_pct": 66.58,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_dml_apis.c",
+      "total_loc": 383,
+      "unique_flags": 3
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 5
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 5,
+      "flag_pct": 0.37,
+      "flag_uses": 5,
+      "flags": {
+        "COSA_DHCPV4_ROLLBACK_TEST": 5
+      },
+      "generic_loc": 1353,
+      "generic_pct": 99.63,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv4.c",
+      "total_loc": 1358,
+      "unique_flags": 1
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 99
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 99,
+      "flag_pct": 6.76,
+      "flag_uses": 17,
+      "flags": {
+        "COSA_DHCPV6_ROLLBACK_TEST": 3,
+        "FEATURE_MAPT": 13,
+        "FEATURE_SUPPORT_MAPT_NAT46": 1
+      },
+      "generic_loc": 1366,
+      "generic_pct": 93.24,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c",
+      "total_loc": 1465,
+      "unique_flags": 3
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 16
+      },
+      "churn": {
+        "added_365d": 660,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-06-17"
+      },
+      "flag_loc": 16,
+      "flag_pct": 3.06,
+      "flag_uses": 5,
+      "flags": {
+        "FEATURE_DSLITE_V2_DUALSTACK_SUPPORT": 2,
+        "_CBR2_PRODUCT_REQ_": 1,
+        "_PLATFORM_RASPBERRYPI_": 1,
+        "_XB6_PRODUCT_REQ_": 1
+      },
+      "generic_loc": 507,
+      "generic_pct": 96.94,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c",
+      "total_loc": 523,
+      "unique_flags": 4
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 1495
+      },
+      "churn": {
+        "added_365d": 19,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 5,
+        "last_changed": "2026-09-15"
+      },
+      "flag_loc": 1495,
+      "flag_pct": 100.0,
+      "flag_uses": 33,
+      "flags": {
+        "FEATURE_802_1P_COS_MARKING": 5,
+        "FEATURE_MAPT": 2,
+        "RBUS_BUILD_FLAG_ENABLE": 7,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 1,
+        "_CBR2_PRODUCT_REQ_": 6,
+        "_PLATFORM_RASPBERRYPI_": 6,
+        "_XB6_PRODUCT_REQ_": 6
+      },
+      "generic_loc": 0,
+      "generic_pct": 0.0,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c",
+      "total_loc": 1495,
+      "unique_flags": 7
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 1880
+      },
+      "churn": {
+        "added_365d": 43,
+        "commits_30d": 0,
+        "commits_365d": 2,
+        "commits_90d": 0,
+        "deleted_365d": 5,
+        "last_changed": "2026-09-15"
+      },
+      "flag_loc": 1880,
+      "flag_pct": 100.0,
+      "flag_uses": 38,
+      "flags": {
+        "FEATURE_802_1P_COS_MARKING": 5,
+        "FEATURE_DSLITE_V2": 3,
+        "FEATURE_MAPT": 2,
+        "FEATURE_SUPPORT_MAPT_NAT46": 1,
+        "RBUS_BUILD_FLAG_ENABLE": 8,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 1,
+        "_CBR2_PRODUCT_REQ_": 6,
+        "_PLATFORM_RASPBERRYPI_": 6,
+        "_XB6_PRODUCT_REQ_": 6
+      },
+      "generic_loc": 0,
+      "generic_pct": 0.0,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+      "total_loc": 1880,
+      "unique_flags": 9
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 1754,
+        "commits_30d": 0,
+        "commits_365d": 2,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-03-24"
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 628,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_dml_map.c",
+      "total_loc": 628,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 6
+      },
+      "churn": {
+        "added_365d": 1026,
+        "commits_30d": 1,
+        "commits_365d": 5,
+        "commits_90d": 1,
+        "deleted_365d": 7,
+        "last_changed": "2026-12-07"
+      },
+      "flag_loc": 6,
+      "flag_pct": 0.96,
+      "flag_uses": 2,
+      "flags": {
+        "FEATURE_MAPT": 2
+      },
+      "generic_loc": 618,
+      "generic_pct": 99.04,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_map_apis.c",
+      "total_loc": 624,
+      "unique_flags": 1
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 410,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-02-19"
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 248,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_map_internal.c",
+      "total_loc": 248,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 87
+      },
+      "churn": {
+        "added_365d": 65,
+        "commits_30d": 0,
+        "commits_365d": 2,
+        "commits_90d": 0,
+        "deleted_365d": 1,
+        "last_changed": "2026-06-17"
+      },
+      "flag_loc": 87,
+      "flag_pct": 17.16,
+      "flag_uses": 7,
+      "flags": {
+        "FEATURE_DSLITE_V2": 2,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 5
+      },
+      "generic_loc": 420,
+      "generic_pct": 82.84,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main.c",
+      "total_loc": 507,
+      "unique_flags": 2
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 6
+      },
+      "churn": {
+        "added_365d": 4,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-02-19"
+      },
+      "flag_loc": 6,
+      "flag_pct": 7.32,
+      "flag_uses": 2,
+      "flags": {
+        "RBUS_BUILD_FLAG_ENABLE": 1,
+        "_COSA_SIM_": 1
+      },
+      "generic_loc": 76,
+      "generic_pct": 92.68,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main_apis.c",
+      "total_loc": 82,
+      "unique_flags": 2
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 170,
+        "commits_30d": 0,
+        "commits_365d": 3,
+        "commits_90d": 1,
+        "deleted_365d": 21,
+        "last_changed": "2026-10-27"
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 201,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_rbus_dhcp_client_events.c",
+      "total_loc": 201,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 1566
+      },
+      "churn": {
+        "added_365d": 4,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 2,
+        "last_changed": "2026-10-01"
+      },
+      "flag_loc": 1566,
+      "flag_pct": 80.56,
+      "flag_uses": 20,
+      "flags": {
+        "FEATURE_RDKB_INTER_DEVICE_MANAGER": 1,
+        "RBUS_BUILD_FLAG_ENABLE": 1,
+        "RDKB_EXTENDER_ENABLED": 1,
+        "WAN_FAILOVER_SUPPORTED": 1,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 16
+      },
+      "generic_loc": 378,
+      "generic_pct": 19.44,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c",
+      "total_loc": 1944,
+      "unique_flags": 5
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 679
+      },
+      "churn": {
+        "added_365d": 199,
+        "commits_30d": 2,
+        "commits_365d": 12,
+        "commits_90d": 3,
+        "deleted_365d": 142,
+        "last_changed": "2026-12-17"
+      },
+      "flag_loc": 679,
+      "flag_pct": 38.8,
+      "flag_uses": 32,
+      "flags": {
+        "ENABLE_FEATURE_TELEMETRY2_0": 2,
+        "FEATURE_802_1P_COS_MARKING": 1,
+        "FEATURE_DSLITE_V2": 3,
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 1,
+        "FEATURE_RDKB_DHCP_MANAGER": 4,
+        "RBUS_BUILD_FLAG_ENABLE": 12,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 3,
+        "_HUB4_PRODUCT_REQ_": 2,
+        "_RDKB_GLOBAL_PRODUCT_REQ_": 4
+      },
+      "generic_loc": 1071,
+      "generic_pct": 61.2,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+      "total_loc": 1750,
+      "unique_flags": 9
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 196
+      },
+      "churn": {
+        "added_365d": 102,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 1,
+        "last_changed": "2026-06-17"
+      },
+      "flag_loc": 196,
+      "flag_pct": 20.23,
+      "flag_uses": 8,
+      "flags": {
+        "DYNAMIC_CONFIGURE_PPP_LOWERLAYER": 1,
+        "FEATURE_DSLITE_V2": 1,
+        "FEATURE_RDKB_AUTO_PORT_SWITCH": 1,
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 1,
+        "FEATURE_SUPPORT_MAPT_NAT46": 1,
+        "WAN_DB_USAGE_BY_SYSCFG": 2,
+        "_HUB4_PRODUCT_REQ_": 1
+      },
+      "generic_loc": 773,
+      "generic_pct": 79.77,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c",
+      "total_loc": 969,
+      "unique_flags": 7
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 389
+      },
+      "churn": {
+        "added_365d": 70,
+        "commits_30d": 0,
+        "commits_365d": 3,
+        "commits_90d": 0,
+        "deleted_365d": 5,
+        "last_changed": "2026-05-18"
+      },
+      "flag_loc": 389,
+      "flag_pct": 64.62,
+      "flag_uses": 3,
+      "flags": {
+        "MAPT_UNIFICATION_ENABLED": 3
+      },
+      "generic_loc": 213,
+      "generic_pct": 35.38,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/DHCPv6cMsgHandler/dhcpv6c_msg_apis.c",
+      "total_loc": 602,
+      "unique_flags": 1
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 3
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 3,
+      "flag_pct": 5.56,
+      "flag_uses": 3,
+      "flags": {
+        "WAN_MANAGER_UNIFICATION_ENABLED": 1,
+        "_CBR2_PRODUCT_REQ_": 1,
+        "_XB6_PRODUCT_REQ_": 1
+      },
+      "generic_loc": 51,
+      "generic_pct": 94.44,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_controller.c",
+      "total_loc": 54,
+      "unique_flags": 3
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 3
+      },
+      "churn": {
+        "added_365d": 2,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 1,
+        "deleted_365d": 0,
+        "last_changed": "2026-11-18"
+      },
+      "flag_loc": 3,
+      "flag_pct": 7.89,
+      "flag_uses": 3,
+      "flags": {
+        "FEATURE_802_1P_COS_MARKING": 1,
+        "RBUS_BUILD_FLAG_ENABLE": 2
+      },
+      "generic_loc": 35,
+      "generic_pct": 92.11,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_core.c",
+      "total_loc": 38,
+      "unique_flags": 2
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 213
+      },
+      "churn": {
+        "added_365d": 275,
+        "commits_30d": 1,
+        "commits_365d": 5,
+        "commits_90d": 2,
+        "deleted_365d": 1,
+        "last_changed": "2026-12-07"
+      },
+      "flag_loc": 213,
+      "flag_pct": 19.15,
+      "flag_uses": 19,
+      "flags": {
+        "FEATURE_DSLITE_V2": 4,
+        "FEATURE_MAPT": 1,
+        "FEATURE_RDKB_INTER_DEVICE_MANAGER": 1,
+        "RBUS_BUILD_FLAG_ENABLE": 1,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 4,
+        "_CBR2_PRODUCT_REQ_": 3,
+        "_PLATFORM_RASPBERRYPI_": 2,
+        "_XB6_PRODUCT_REQ_": 3
+      },
+      "generic_loc": 899,
+      "generic_pct": 80.85,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_data.c",
+      "total_loc": 1112,
+      "unique_flags": 8
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 23
+      },
+      "churn": {
+        "added_365d": 123,
+        "commits_30d": 1,
+        "commits_365d": 11,
+        "commits_90d": 3,
+        "deleted_365d": 30,
+        "last_changed": "2026-12-07"
+      },
+      "flag_loc": 23,
+      "flag_pct": 8.78,
+      "flag_uses": 10,
+      "flags": {
+        "FEATURE_DSLITE_V2": 4,
+        "FEATURE_MAPE": 2,
+        "FEATURE_MAPT": 3,
+        "FEATURE_MAPT_DEBUG": 1
+      },
+      "generic_loc": 239,
+      "generic_pct": 91.22,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_dhcp_event_handler.c",
+      "total_loc": 262,
+      "unique_flags": 4
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 1274
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 1274,
+      "flag_pct": 100.0,
+      "flag_uses": 36,
+      "flags": {
+        "CISCO_CONFIG_DHCPV6_PREFIX_DELEGATION": 4,
+        "INTEL_PUMA7": 3,
+        "LAN_MGR_SUPPORT": 2,
+        "MULTILAN_FEATURE": 3,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 1,
+        "_BCI_FEATURE_REQ": 2,
+        "_CBR2_PRODUCT_REQ_": 1,
+        "_CBR_PRODUCT_REQ_": 3,
+        "_COSA_BCM_ARM_": 2,
+        "_COSA_BCM_MIPS_": 2,
+        "_COSA_INTEL_XB3_ARM_": 4,
+        "_COSA_QCA_ARM_": 2,
+        "_DEBUG": 1,
+        "_DT_WAN_Manager_Enable_": 1,
+        "_HUB4_PRODUCT_REQ_": 3,
+        "_PLATFORM_RASPBERRYPI_": 1,
+        "_XB6_PRODUCT_REQ_": 1
+      },
+      "generic_loc": 0,
+      "generic_pct": 0.0,
+      "max_depth": 4,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+      "total_loc": 1274,
+      "unique_flags": 17
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 103
+      },
+      "churn": {
+        "added_365d": 2,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-07-24"
+      },
+      "flag_loc": 103,
+      "flag_pct": 12.67,
+      "flag_uses": 6,
+      "flags": {
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 4,
+        "FEATURE_RDKB_DHCP_MANAGER": 1,
+        "_HUB4_PRODUCT_REQ_": 1
+      },
+      "generic_loc": 710,
+      "generic_pct": 87.33,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_dhcpv4_apis.c",
+      "total_loc": 813,
+      "unique_flags": 3
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 1,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-02-19"
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 1242,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_dhcpv4_internal.c",
+      "total_loc": 1242,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 413
+      },
+      "churn": {
+        "added_365d": 270,
+        "commits_30d": 1,
+        "commits_365d": 9,
+        "commits_90d": 2,
+        "deleted_365d": 89,
+        "last_changed": "2026-12-04"
+      },
+      "flag_loc": 413,
+      "flag_pct": 25.4,
+      "flag_uses": 48,
+      "flags": {
+        "CISCO_CONFIG_DHCPV6_PREFIX_DELEGATION": 7,
+        "CORE_NET_LIB": 2,
+        "DHCPV6_PREFIX_FIX": 3,
+        "FEATURE_MAPT": 1,
+        "FEATURE_MAPT_DEBUG": 2,
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 7,
+        "INTEL_PUMA7": 4,
+        "LAN_MGR_SUPPORT": 1,
+        "MULTILAN_FEATURE": 2,
+        "_COSA_BCM_ARM_": 4,
+        "_COSA_BCM_MIPS_": 1,
+        "_COSA_INTEL_XB3_ARM_": 2,
+        "_DT_WAN_Manager_Enable_": 7,
+        "_HUB4_PRODUCT_REQ_": 3,
+        "_XF3_PRODUCT_REQ_": 2
+      },
+      "generic_loc": 1213,
+      "generic_pct": 74.6,
+      "max_depth": 3,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_dhcpv6_apis.c",
+      "total_loc": 1626,
+      "unique_flags": 15
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 1
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 1,
+      "flag_pct": 0.11,
+      "flag_uses": 1,
+      "flags": {
+        "_DT_WAN_Manager_Enable_": 1
+      },
+      "generic_loc": 909,
+      "generic_pct": 99.89,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_dhcpv6_internal.c",
+      "total_loc": 910,
+      "unique_flags": 1
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 1242,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-06-17"
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 960,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_dslite.c",
+      "total_loc": 960,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 144,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_interface_apis.c",
+      "total_loc": 144,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 1052
+      },
+      "churn": {
+        "added_365d": 1495,
+        "commits_30d": 1,
+        "commits_365d": 21,
+        "commits_90d": 6,
+        "deleted_365d": 562,
+        "last_changed": "2026-12-07"
+      },
+      "flag_loc": 1052,
+      "flag_pct": 25.98,
+      "flag_uses": 126,
+      "flags": {
+        "ENABLE_FEATURE_TELEMETRY2_0": 3,
+        "FEATURE_464XLAT": 7,
+        "FEATURE_DSLITE_V2": 15,
+        "FEATURE_DSLITE_V2_DUALSTACK_SUPPORT": 3,
+        "FEATURE_IPOE_HEALTH_CHECK": 10,
+        "FEATURE_MAPE": 14,
+        "FEATURE_MAPT": 19,
+        "FEATURE_MAPT_DEBUG": 1,
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 1,
+        "FEATURE_RDKB_DHCP_MANAGER": 3,
+        "FEATURE_SUPPORT_MAPT_NAT46": 13,
+        "IVI_KERNEL_SUPPORT": 3,
+        "LTE_USB_FEATURE_ENABLED": 1,
+        "NAT46_KERNEL_SUPPORT": 3,
+        "RBUS_WAN_IP": 1,
+        "_CBR2_PRODUCT_REQ_": 5,
+        "_DT_WAN_Manager_Enable_": 6,
+        "_HUB4_PRODUCT_REQ_": 1,
+        "_PLATFORM_RASPBERRYPI_": 3,
+        "_RDKB_GLOBAL_PRODUCT_REQ_": 8,
+        "_SR213_PRODUCT_REQ_": 1,
+        "_XB6_PRODUCT_REQ_": 5
+      },
+      "generic_loc": 2998,
+      "generic_pct": 74.02,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_interface_sm.c",
+      "total_loc": 4050,
+      "unique_flags": 22
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 253
+      },
+      "churn": {
+        "added_365d": 24,
+        "commits_30d": 0,
+        "commits_365d": 2,
+        "commits_90d": 0,
+        "deleted_365d": 33,
+        "last_changed": "2026-05-18"
+      },
+      "flag_loc": 253,
+      "flag_pct": 62.01,
+      "flag_uses": 9,
+      "flags": {
+        "FEATURE_IPOE_HEALTH_CHECK": 4,
+        "FEATURE_RDKB_DHCP_MANAGER": 3,
+        "RDKB_EXTENDER_ENABLED": 1,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 1
+      },
+      "generic_loc": 155,
+      "generic_pct": 37.99,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_ipc.c",
+      "total_loc": 408,
+      "unique_flags": 4
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 56
+      },
+      "churn": {
+        "added_365d": 52,
+        "commits_30d": 2,
+        "commits_365d": 5,
+        "commits_90d": 3,
+        "deleted_365d": 11,
+        "last_changed": "2026-12-07"
+      },
+      "flag_loc": 56,
+      "flag_pct": 20.0,
+      "flag_uses": 13,
+      "flags": {
+        "ENABLE_FEATURE_TELEMETRY2_0": 2,
+        "ENABLE_SD_NOTIFY": 2,
+        "INCLUDE_BREAKPAD": 2,
+        "RBUS_BUILD_FLAG_ENABLE": 1,
+        "_BUILD_ANDROID": 2,
+        "_COSA_SIM_": 1,
+        "_DEBUG": 1,
+        "__GNUC__": 2
+      },
+      "generic_loc": 224,
+      "generic_pct": 80.0,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_main.c",
+      "total_loc": 280,
+      "unique_flags": 8
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 175
+      },
+      "churn": {
+        "added_365d": 247,
+        "commits_30d": 0,
+        "commits_365d": 1,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": "2026-02-19"
+      },
+      "flag_loc": 175,
+      "flag_pct": 100.0,
+      "flag_uses": 1,
+      "flags": {
+        "FEATURE_MAPE": 1
+      },
+      "generic_loc": 0,
+      "generic_pct": 0.0,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_mape.c",
+      "total_loc": 175,
+      "unique_flags": 1
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 1137
+      },
+      "churn": {
+        "added_365d": 131,
+        "commits_30d": 2,
+        "commits_365d": 11,
+        "commits_90d": 4,
+        "deleted_365d": 115,
+        "last_changed": "2026-12-04"
+      },
+      "flag_loc": 1137,
+      "flag_pct": 49.26,
+      "flag_uses": 58,
+      "flags": {
+        "DUID_UUID_ENABLE": 1,
+        "FEATURE_464XLAT": 2,
+        "FEATURE_802_1P_COS_MARKING": 1,
+        "FEATURE_IPOE_HEALTH_CHECK": 1,
+        "FEATURE_MAPT": 2,
+        "FEATURE_MAPT_DEBUG": 21,
+        "FEATURE_RDKB_DHCP_MANAGER": 5,
+        "IVI_KERNEL_SUPPORT": 4,
+        "IVI_MULTI_BRIDGE_SUPPORT": 3,
+        "MAPT_NAT46_FTP_ACTIVE_MODE": 3,
+        "NAT46_KERNEL_SUPPORT": 6,
+        "_CBR2_PRODUCT_REQ_": 2,
+        "_COSA_BCM_ARM_": 1,
+        "_DT_WAN_Manager_Enable_": 2,
+        "_RDKB_GLOBAL_PRODUCT_REQ_": 1,
+        "_XB6_PRODUCT_REQ_": 3
+      },
+      "generic_loc": 1171,
+      "generic_pct": 50.74,
+      "max_depth": 4,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_net_utils.c",
+      "total_loc": 2308,
+      "unique_flags": 16
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 97
+      },
+      "churn": {
+        "added_365d": 32,
+        "commits_30d": 1,
+        "commits_365d": 2,
+        "commits_90d": 2,
+        "deleted_365d": 11,
+        "last_changed": "2026-12-17"
+      },
+      "flag_loc": 97,
+      "flag_pct": 24.13,
+      "flag_uses": 9,
+      "flags": {
+        "FEATURE_MAPT": 4,
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 1,
+        "NAT46_KERNEL_SUPPORT": 4
+      },
+      "generic_loc": 305,
+      "generic_pct": 75.87,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_network_monitor.c",
+      "total_loc": 402,
+      "unique_flags": 3
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 83
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 83,
+      "flag_pct": 8.15,
+      "flag_uses": 16,
+      "flags": {
+        "AUTOWAN_ENABLE": 1,
+        "WAN_MANAGER_SELECTION_SCAN_TIMEOUT_DISABLE": 1,
+        "_CBR2_PRODUCT_REQ_": 6,
+        "_PLATFORM_RASPBERRYPI_": 2,
+        "_XB6_PRODUCT_REQ_": 6
+      },
+      "generic_loc": 936,
+      "generic_pct": 91.85,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_policy_auto_impl.c",
+      "total_loc": 1019,
+      "unique_flags": 5
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 2515
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 2515,
+      "flag_pct": 60.87,
+      "flag_uses": 109,
+      "flags": {
+        "ENABLE_FEATURE_TELEMETRY2_0": 12,
+        "ENABLE_WANMODECHANGE_NOREBOOT": 1,
+        "FEATURE_TAD_HEALTH_CHECK": 46,
+        "INTEL_PUMA7": 12,
+        "WAN_FAILOVER_SUPPORTED": 37,
+        "_SCER11BEL_PRODUCT_REQ_": 1
+      },
+      "generic_loc": 1617,
+      "generic_pct": 39.13,
+      "max_depth": 3,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_policy_autowan_impl.c",
+      "total_loc": 4132,
+      "unique_flags": 6
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 271,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_policy_fm_impl.c",
+      "total_loc": 271,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 240,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_policy_fmob_impl.c",
+      "total_loc": 240,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 786,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_policy_parallel_scan_impl.c",
+      "total_loc": 786,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 21
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 21,
+      "flag_pct": 3.95,
+      "flag_uses": 4,
+      "flags": {
+        "WAN_ENABLE_STANDBY": 4
+      },
+      "generic_loc": 511,
+      "generic_pct": 96.05,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_policy_pp_impl.c",
+      "total_loc": 532,
+      "unique_flags": 1
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 355,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_policy_ppob_impl.c",
+      "total_loc": 355,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 203,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_ssp_action.c",
+      "total_loc": 203,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 89,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_ssp_messagebus_interface.c",
+      "total_loc": 89,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 552
+      },
+      "churn": {
+        "added_365d": 25,
+        "commits_30d": 1,
+        "commits_365d": 5,
+        "commits_90d": 1,
+        "deleted_365d": 13,
+        "last_changed": "2026-12-04"
+      },
+      "flag_loc": 552,
+      "flag_pct": 48.76,
+      "flag_uses": 68,
+      "flags": {
+        "FEATURE_IPOE_HEALTH_CHECK": 1,
+        "FEATURE_MAPT": 6,
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 3,
+        "FEATURE_RDKB_DHCP_MANAGER": 3,
+        "FEATURE_SUPPORT_MAPT_NAT46": 7,
+        "FEATURE_TAD_HEALTH_CHECK": 4,
+        "LAN_MGR_SUPPORT": 1,
+        "NTP_STATUS_SYNC_EVENT": 3,
+        "RDKB_EXTENDER_ENABLED": 3,
+        "SNMPV3_ENABLED": 2,
+        "WAN_MANAGER_UNIFICATION_ENABLED": 10,
+        "_CBR2_PRODUCT_REQ_": 6,
+        "_DT_WAN_Manager_Enable_": 3,
+        "_HUB4_PRODUCT_REQ_": 4,
+        "_RDKB_GLOBAL_PRODUCT_REQ_": 5,
+        "_SCER11BEL_PRODUCT_REQ_": 1,
+        "_WNXL11BWL_PRODUCT_REQ_": 1,
+        "_XB6_PRODUCT_REQ_": 5
+      },
+      "generic_loc": 580,
+      "generic_pct": 51.24,
+      "max_depth": 2,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_sysevents.c",
+      "total_loc": 1132,
+      "unique_flags": 18
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 34,
+        "commits_30d": 0,
+        "commits_365d": 2,
+        "commits_90d": 0,
+        "deleted_365d": 5,
+        "last_changed": "2026-06-17"
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 192,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_t2_telemetry.c",
+      "total_loc": 192,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 8
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 8,
+      "flag_pct": 28.57,
+      "flag_uses": 2,
+      "flags": {
+        "ENABLE_FEATURE_TELEMETRY2_0": 2
+      },
+      "generic_loc": 20,
+      "generic_pct": 71.43,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_telemetry.c",
+      "total_loc": 28,
+      "unique_flags": 1
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 30
+      },
+      "churn": {
+        "added_365d": 191,
+        "commits_30d": 4,
+        "commits_365d": 6,
+        "commits_90d": 5,
+        "deleted_365d": 9,
+        "last_changed": "2026-12-04"
+      },
+      "flag_loc": 30,
+      "flag_pct": 3.01,
+      "flag_uses": 1,
+      "flags": {
+        "FEATURE_IPOE_HEALTH_CHECK": 1
+      },
+      "generic_loc": 966,
+      "generic_pct": 96.99,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_utils.c",
+      "total_loc": 996,
+      "unique_flags": 1
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 98
+      },
+      "churn": {
+        "added_365d": 1,
+        "commits_30d": 1,
+        "commits_365d": 1,
+        "commits_90d": 1,
+        "deleted_365d": 0,
+        "last_changed": "2026-12-17"
+      },
+      "flag_loc": 98,
+      "flag_pct": 12.0,
+      "flag_uses": 6,
+      "flags": {
+        "ENABLE_FEATURE_TELEMETRY2_0": 3,
+        "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 1,
+        "FEATURE_RDKB_LED_MANAGER": 2
+      },
+      "generic_loc": 719,
+      "generic_pct": 88.0,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_wan_failover.c",
+      "total_loc": 817,
+      "unique_flags": 3
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 0
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 0,
+      "flag_pct": 0.0,
+      "flag_uses": 0,
+      "flags": {},
+      "generic_loc": 182,
+      "generic_pct": 100.0,
+      "max_depth": 0,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_webconfig.c",
+      "total_loc": 182,
+      "unique_flags": 0
+    },
+    {
+      "category_loc": {
+        "customer": 0,
+        "generic_feature": 0,
+        "mixed": 0,
+        "platform": 0,
+        "product_prd": 0,
+        "test_debug": 0,
+        "toolchain": 0,
+        "unreviewed": 2
+      },
+      "churn": {
+        "added_365d": 0,
+        "commits_30d": 0,
+        "commits_365d": 0,
+        "commits_90d": 0,
+        "deleted_365d": 0,
+        "last_changed": null
+      },
+      "flag_loc": 2,
+      "flag_pct": 0.43,
+      "flag_uses": 2,
+      "flags": {
+        "WAN_MANAGER_UNIFICATION_ENABLED": 2
+      },
+      "generic_loc": 464,
+      "generic_pct": 99.57,
+      "max_depth": 1,
+      "other_conditional_loc": 0,
+      "other_conditional_pct": 0.0,
+      "path": "source/WanManager/wanmgr_webconfig_apis.c",
+      "total_loc": 466,
+      "unique_flags": 1
+    }
+  ],
+  "flags": {
+    "AUTOWAN_ENABLE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 11,
+      "files": [
+        "source/WanManager/wanmgr_policy_auto_impl.c"
+      ],
+      "locations": [
+        {
+          "line": 594,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "CISCO_CONFIG_DHCPV6_PREFIX_DELEGATION": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 95,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 229,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 737,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 745,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1232,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 44,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 470,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 574,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 1963,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2165,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2270,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2313,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 11
+    },
+    "CORE_NET_LIB": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 6,
+      "files": [
+        "source/WanManager/wanmgr_dhcpv6_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 472,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 576,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "COSA_DHCPV4_ROLLBACK_TEST": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 5,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv4.c"
+      ],
+      "locations": [
+        {
+          "line": 1275,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv4.c"
+        },
+        {
+          "line": 2228,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv4.c"
+        },
+        {
+          "line": 2263,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv4.c"
+        },
+        {
+          "line": 3205,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv4.c"
+        },
+        {
+          "line": 3242,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv4.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 5
+    },
+    "COSA_DHCPV6_ROLLBACK_TEST": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 3,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+      ],
+      "locations": [
+        {
+          "line": 1278,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 2641,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 2695,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 3
+    },
+    "DHCPV6_PREFIX_FIX": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 20,
+      "files": [
+        "source/WanManager/wanmgr_dhcpv6_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 470,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 574,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2313,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 3
+    },
+    "DUID_UUID_ENABLE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 0,
+      "files": [
+        "source/WanManager/wanmgr_net_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 101,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "DYNAMIC_CONFIGURE_PPP_LOWERLAYER": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 19,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 1031,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "ENABLE_FEATURE_TELEMETRY2_0": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 43,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_main.c",
+        "source/WanManager/wanmgr_policy_autowan_impl.c",
+        "source/WanManager/wanmgr_telemetry.c",
+        "source/WanManager/wanmgr_wan_failover.c"
+      ],
+      "locations": [
+        {
+          "line": 1950,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2196,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 47,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 545,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 567,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 81,
+          "path": "source/WanManager/wanmgr_main.c"
+        },
+        {
+          "line": 345,
+          "path": "source/WanManager/wanmgr_main.c"
+        },
+        {
+          "line": 38,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1400,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3109,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3136,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3153,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3416,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4412,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4429,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4465,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4640,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4687,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4746,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4,
+          "path": "source/WanManager/wanmgr_telemetry.c"
+        },
+        {
+          "line": 33,
+          "path": "source/WanManager/wanmgr_telemetry.c"
+        },
+        {
+          "line": 25,
+          "path": "source/WanManager/wanmgr_wan_failover.c"
+        },
+        {
+          "line": 87,
+          "path": "source/WanManager/wanmgr_wan_failover.c"
+        },
+        {
+          "line": 94,
+          "path": "source/WanManager/wanmgr_wan_failover.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 24
+    },
+    "ENABLE_SD_NOTIFY": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 4,
+      "files": [
+        "source/WanManager/wanmgr_main.c"
+      ],
+      "locations": [
+        {
+          "line": 73,
+          "path": "source/WanManager/wanmgr_main.c"
+        },
+        {
+          "line": 380,
+          "path": "source/WanManager/wanmgr_main.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "ENABLE_WANMODECHANGE_NOREBOOT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 1,
+      "files": [
+        "source/WanManager/wanmgr_policy_autowan_impl.c"
+      ],
+      "locations": [
+        {
+          "line": 2226,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "FEATURE_464XLAT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 231,
+      "files": [
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 74,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 636,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3039,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3130,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3200,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3235,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3351,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 48,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 144,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 9
+    },
+    "FEATURE_802_1P_COS_MARKING": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 712,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/WanManager/wanmgr_core.c",
+        "source/WanManager/wanmgr_net_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 2559,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 2609,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 2661,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 2708,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 3069,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 2987,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 3037,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 3088,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 3135,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 3505,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 842,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 73,
+          "path": "source/WanManager/wanmgr_core.c"
+        },
+        {
+          "line": 2175,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 13
+    },
+    "FEATURE_DSLITE_V2": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 598,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_plugin_main.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c",
+        "source/WanManager/wanmgr_data.c",
+        "source/WanManager/wanmgr_dhcp_event_handler.c",
+        "source/WanManager/wanmgr_interface_sm.c"
+      ],
+      "locations": [
+        {
+          "line": 1534,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 1626,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 2857,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 71,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main.c"
+        },
+        {
+          "line": 631,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main.c"
+        },
+        {
+          "line": 255,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 267,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 595,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 1229,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+        },
+        {
+          "line": 24,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 37,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 529,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1353,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 87,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 97,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 120,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 330,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 50,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 60,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 96,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 129,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 218,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2045,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2537,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2945,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3663,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3720,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3950,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4670,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4825,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 5017,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 5360,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 32
+    },
+    "FEATURE_DSLITE_V2_DUALSTACK_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 75,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c"
+      ],
+      "locations": [
+        {
+          "line": 85,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c"
+        },
+        {
+          "line": 302,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c"
+        },
+        {
+          "line": 3684,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3720,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4825,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 5
+    },
+    "FEATURE_IPOE_HEALTH_CHECK": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 398,
+      "files": [
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_ipc.c",
+        "source/WanManager/wanmgr_net_utils.c",
+        "source/WanManager/wanmgr_sysevents.c",
+        "source/WanManager/wanmgr_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 64,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 141,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 581,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 601,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 613,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2129,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2194,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2247,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2287,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 5460,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 45,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 161,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 410,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 432,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 85,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 944,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 998,
+          "path": "source/WanManager/wanmgr_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 17
+    },
+    "FEATURE_MAPE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 271,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_event_handler.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_mape.c"
+      ],
+      "locations": [
+        {
+          "line": 27,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 314,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 41,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 93,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 125,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 235,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 374,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 801,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2530,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3539,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3601,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3939,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4648,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4803,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4896,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 5353,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 28,
+          "path": "source/WanManager/wanmgr_mape.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 17
+    },
+    "FEATURE_MAPT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 1449,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_map_apis.c",
+        "source/WanManager/wanmgr_data.c",
+        "source/WanManager/wanmgr_dhcp_event_handler.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c",
+        "source/WanManager/wanmgr_network_monitor.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 3307,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3363,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3369,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3380,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3391,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3402,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3413,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3474,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3481,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3508,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3528,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3548,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 3568,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 2007,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 2128,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 2483,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 2586,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 764,
+          "path": "source/TR-181/middle_layer_src/wanmgr_map_apis.c"
+        },
+        {
+          "line": 773,
+          "path": "source/TR-181/middle_layer_src/wanmgr_map_apis.c"
+        },
+        {
+          "line": 1086,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 84,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 94,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 297,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 2076,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 93,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 121,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 125,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 244,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 780,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2530,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3406,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3469,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3610,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3923,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4372,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4552,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4648,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4657,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4803,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4812,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4905,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4961,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 5353,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 275,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 772,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 54,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        },
+        {
+          "line": 77,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        },
+        {
+          "line": 404,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        },
+        {
+          "line": 448,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        },
+        {
+          "line": 77,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 408,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 430,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 604,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 661,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 912,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 55
+    },
+    "FEATURE_MAPT_DEBUG": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 71,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_event_handler.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 298,
+          "path": "source/WanManager/wanmgr_dhcp_event_handler.c"
+        },
+        {
+          "line": 2081,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2104,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 3510,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 775,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 877,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 887,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 902,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 908,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 931,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 948,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1008,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1021,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1094,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1110,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1126,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1160,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1173,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1185,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1273,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1380,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1388,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1664,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1677,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1702,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 25
+    },
+    "FEATURE_RDKB_AUTO_PORT_SWITCH": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 34,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 378,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 446,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c",
+        "source/WanManager/wanmgr_dhcpv4_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_network_monitor.c",
+        "source/WanManager/wanmgr_sysevents.c",
+        "source/WanManager/wanmgr_wan_failover.c"
+      ],
+      "locations": [
+        {
+          "line": 92,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_apis.c"
+        },
+        {
+          "line": 2094,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 969,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+        },
+        {
+          "line": 86,
+          "path": "source/WanManager/wanmgr_dhcpv4_apis.c"
+        },
+        {
+          "line": 184,
+          "path": "source/WanManager/wanmgr_dhcpv4_apis.c"
+        },
+        {
+          "line": 211,
+          "path": "source/WanManager/wanmgr_dhcpv4_apis.c"
+        },
+        {
+          "line": 765,
+          "path": "source/WanManager/wanmgr_dhcpv4_apis.c"
+        },
+        {
+          "line": 1566,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 1576,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 1792,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2026,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2190,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2376,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2387,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 728,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 61,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        },
+        {
+          "line": 262,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 512,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1518,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 274,
+          "path": "source/WanManager/wanmgr_wan_failover.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 20
+    },
+    "FEATURE_RDKB_DHCP_MANAGER": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 332,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/WanManager/wanmgr_dhcpv4_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_ipc.c",
+        "source/WanManager/wanmgr_net_utils.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 394,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 421,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 691,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 705,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 205,
+          "path": "source/WanManager/wanmgr_dhcpv4_apis.c"
+        },
+        {
+          "line": 533,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2428,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3869,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 288,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 322,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 554,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 410,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 476,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 549,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 605,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 675,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 177,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 280,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 897,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 19
+    },
+    "FEATURE_RDKB_INTER_DEVICE_MANAGER": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 11,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c",
+        "source/WanManager/wanmgr_data.c"
+      ],
+      "locations": [
+        {
+          "line": 944,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 1284,
+          "path": "source/WanManager/wanmgr_data.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "FEATURE_RDKB_LED_MANAGER": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 92,
+      "files": [
+        "source/WanManager/wanmgr_wan_failover.c"
+      ],
+      "locations": [
+        {
+          "line": 303,
+          "path": "source/WanManager/wanmgr_wan_failover.c"
+        },
+        {
+          "line": 1013,
+          "path": "source/WanManager/wanmgr_wan_failover.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "FEATURE_SUPPORT_MAPT_NAT46": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 233,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 3413,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dhcpv6.c"
+        },
+        {
+          "line": 2483,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 161,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+        },
+        {
+          "line": 93,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 121,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 125,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 780,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2530,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3406,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4372,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4552,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4648,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4657,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4803,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4812,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 5353,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 77,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 380,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 408,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 604,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 661,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 912,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 915,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 23
+    },
+    "FEATURE_TAD_HEALTH_CHECK": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 1092,
+      "files": [
+        "source/WanManager/wanmgr_policy_autowan_impl.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 47,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 208,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 550,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 953,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1038,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1089,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1108,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1276,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1294,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1331,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1341,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1441,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1451,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1920,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 2232,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 2318,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 2332,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3190,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3202,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3228,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3315,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3331,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3357,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3464,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3482,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3544,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3565,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4103,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4298,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4338,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4371,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4539,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4568,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4719,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4780,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4823,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4861,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4904,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4948,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 4994,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 5021,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 5069,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 5111,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 5150,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 5159,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 5198,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 57,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 615,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 684,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1015,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 50
+    },
+    "INCLUDE_BREAKPAD": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 12,
+      "files": [
+        "source/WanManager/wanmgr_main.c"
+      ],
+      "locations": [
+        {
+          "line": 77,
+          "path": "source/WanManager/wanmgr_main.c"
+        },
+        {
+          "line": 349,
+          "path": "source/WanManager/wanmgr_main.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "INTEL_PUMA7": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 224,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c",
+        "source/WanManager/wanmgr_policy_autowan_impl.c"
+      ],
+      "locations": [
+        {
+          "line": 868,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 896,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1072,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 52,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 461,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 525,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 769,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 706,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1521,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1556,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1582,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1587,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1594,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1599,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1617,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1626,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1645,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1687,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1717,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 19
+    },
+    "IPOE_HEALTH_CHECK_LAN_SYNC_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 0,
+      "files": [],
+      "locations": [],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 0
+    },
+    "IVI_KERNEL_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 235,
+      "files": [
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 288,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 312,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3505,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 881,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1091,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1345,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1377,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 7
+    },
+    "IVI_MULTI_BRIDGE_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 13,
+      "files": [
+        "source/WanManager/wanmgr_net_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 1142,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1153,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1172,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 3
+    },
+    "LAN_MGR_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 26,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 1061,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1235,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 2297,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 815,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 4
+    },
+    "LTE_USB_FEATURE_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 1,
+      "files": [
+        "source/WanManager/wanmgr_interface_sm.c"
+      ],
+      "locations": [
+        {
+          "line": 1483,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "MAPT_NAT46_FTP_ACTIVE_MODE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 38,
+      "files": [
+        "source/WanManager/wanmgr_net_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 1041,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1059,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 2527,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 3
+    },
+    "MAPT_UNIFICATION_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 389,
+      "files": [
+        "source/WanManager/DHCPv6cMsgHandler/dhcpv6c_msg_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 76,
+          "path": "source/WanManager/DHCPv6cMsgHandler/dhcpv6c_msg_apis.c"
+        },
+        {
+          "line": 691,
+          "path": "source/WanManager/DHCPv6cMsgHandler/dhcpv6c_msg_apis.c"
+        },
+        {
+          "line": 762,
+          "path": "source/WanManager/DHCPv6cMsgHandler/dhcpv6c_msg_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 3
+    },
+    "MULTILAN_FEATURE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 244,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 730,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 852,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 864,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 54,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 98,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 5
+    },
+    "NAT46_KERNEL_SUPPORT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 431,
+      "files": [
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c",
+        "source/WanManager/wanmgr_network_monitor.c"
+      ],
+      "locations": [
+        {
+          "line": 294,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 345,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 3507,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 779,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 881,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1032,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1195,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1345,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1487,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 54,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        },
+        {
+          "line": 77,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        },
+        {
+          "line": 404,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        },
+        {
+          "line": 448,
+          "path": "source/WanManager/wanmgr_network_monitor.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 13
+    },
+    "NTP_STATUS_SYNC_EVENT": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 15,
+      "files": [
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 596,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 654,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 786,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 3
+    },
+    "RBUS_BUILD_FLAG_ENABLE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 1731,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_plugin_main_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/WanManager/wanmgr_core.c",
+        "source/WanManager/wanmgr_data.c",
+        "source/WanManager/wanmgr_main.c"
+      ],
+      "locations": [
+        {
+          "line": 738,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 755,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 885,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 942,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 1040,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 1455,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 1506,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 287,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 418,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 669,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 725,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 1166,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 1223,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 1843,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 1898,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 186,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main_apis.c"
+        },
+        {
+          "line": 20,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 42,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2014,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2091,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2161,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2170,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2177,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2191,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2230,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2240,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2266,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2272,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2323,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 29,
+          "path": "source/WanManager/wanmgr_core.c"
+        },
+        {
+          "line": 67,
+          "path": "source/WanManager/wanmgr_core.c"
+        },
+        {
+          "line": 1284,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 96,
+          "path": "source/WanManager/wanmgr_main.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 33
+    },
+    "RBUS_WAN_IP": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 18,
+      "files": [
+        "source/WanManager/wanmgr_interface_sm.c"
+      ],
+      "locations": [
+        {
+          "line": 2007,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "RDKB_EXTENDER_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 59,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c",
+        "source/WanManager/wanmgr_ipc.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 911,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 554,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 600,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 668,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 848,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 5
+    },
+    "SNMPV3_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 11,
+      "files": [
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 1415,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1444,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "WAN_DB_USAGE_BY_SYSCFG": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 26,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 805,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+        },
+        {
+          "line": 843,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "WAN_ENABLE_STANDBY": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 21,
+      "files": [
+        "source/WanManager/wanmgr_policy_pp_impl.c"
+      ],
+      "locations": [
+        {
+          "line": 225,
+          "path": "source/WanManager/wanmgr_policy_pp_impl.c"
+        },
+        {
+          "line": 478,
+          "path": "source/WanManager/wanmgr_policy_pp_impl.c"
+        },
+        {
+          "line": 545,
+          "path": "source/WanManager/wanmgr_policy_pp_impl.c"
+        },
+        {
+          "line": 598,
+          "path": "source/WanManager/wanmgr_policy_pp_impl.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 4
+    },
+    "WAN_FAILOVER_SUPPORTED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 1831,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c",
+        "source/WanManager/wanmgr_policy_autowan_impl.c"
+      ],
+      "locations": [
+        {
+          "line": 299,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_apis.c"
+        },
+        {
+          "line": 911,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 67,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 109,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 174,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 188,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 198,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 212,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 217,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 262,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 357,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 407,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 459,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 508,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 925,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1054,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1082,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1142,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1273,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1392,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1420,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1476,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1759,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 2404,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 2896,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 2990,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3104,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3131,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3147,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3220,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3253,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3349,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3410,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3461,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3531,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3541,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3707,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3788,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 3829,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 39
+    },
+    "WAN_MANAGER_SELECTION_SCAN_TIMEOUT_DISABLE": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 8,
+      "files": [
+        "source/WanManager/wanmgr_policy_auto_impl.c"
+      ],
+      "locations": [
+        {
+          "line": 724,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "WAN_MANAGER_UNIFICATION_ENABLED": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 4123,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_plugin_main.c",
+        "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/WanManager/wanmgr_controller.c",
+        "source/WanManager/wanmgr_data.c",
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_ipc.c",
+        "source/WanManager/wanmgr_sysevents.c",
+        "source/WanManager/wanmgr_webconfig_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 336,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_apis.c"
+        },
+        {
+          "line": 1,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 1,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 64,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main.c"
+        },
+        {
+          "line": 370,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main.c"
+        },
+        {
+          "line": 391,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main.c"
+        },
+        {
+          "line": 400,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main.c"
+        },
+        {
+          "line": 492,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main.c"
+        },
+        {
+          "line": 100,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 128,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 154,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 212,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 344,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 442,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 489,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 517,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 541,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 1142,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 1188,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 1255,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 1477,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 1524,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 1580,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 1735,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rbus_handler_apis.c"
+        },
+        {
+          "line": 576,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 623,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 2325,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 57,
+          "path": "source/WanManager/wanmgr_controller.c"
+        },
+        {
+          "line": 28,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 449,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1226,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1263,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1564,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 554,
+          "path": "source/WanManager/wanmgr_ipc.c"
+        },
+        {
+          "line": 56,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 85,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 545,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 608,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 614,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 673,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 683,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 968,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1014,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1481,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 36,
+          "path": "source/WanManager/wanmgr_webconfig_apis.c"
+        },
+        {
+          "line": 216,
+          "path": "source/WanManager/wanmgr_webconfig_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 46
+    },
+    "_BCI_FEATURE_REQ": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 3,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 229,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1232,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "_BUILD_ANDROID": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 11,
+      "files": [
+        "source/WanManager/wanmgr_main.c"
+      ],
+      "locations": [
+        {
+          "line": 53,
+          "path": "source/WanManager/wanmgr_main.c"
+        },
+        {
+          "line": 176,
+          "path": "source/WanManager/wanmgr_main.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "_CBR2_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 391,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/WanManager/wanmgr_controller.c",
+        "source/WanManager/wanmgr_data.c",
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c",
+        "source/WanManager/wanmgr_policy_auto_impl.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 40,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c"
+        },
+        {
+          "line": 43,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 347,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 461,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 470,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 478,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 1199,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 43,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 428,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 584,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 593,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 601,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 1795,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 57,
+          "path": "source/WanManager/wanmgr_controller.c"
+        },
+        {
+          "line": 28,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 449,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1263,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1564,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 840,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1054,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1687,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1873,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1944,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1266,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1330,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 120,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 298,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 586,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 687,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 847,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 1140,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 56,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 219,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 614,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 683,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1014,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1448,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 37
+    },
+    "_CBR_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 67,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 229,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 745,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1232,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 3
+    },
+    "_COSA_BCM_ARM_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 64,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c",
+        "source/WanManager/wanmgr_net_utils.c"
+      ],
+      "locations": [
+        {
+          "line": 896,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1072,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 479,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 583,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 777,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 794,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 1213,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 7
+    },
+    "_COSA_BCM_MIPS_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 4,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 899,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1076,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 44,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 3
+    },
+    "_COSA_INTEL_XB3_ARM_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 65,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 520,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 868,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 876,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1044,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 608,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 769,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 6
+    },
+    "_COSA_QCA_ARM_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 8,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 896,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1072,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "_COSA_SIM_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 4,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_plugin_main_apis.c",
+        "source/WanManager/wanmgr_main.c"
+      ],
+      "locations": [
+        {
+          "line": 176,
+          "path": "source/TR-181/middle_layer_src/wanmgr_plugin_main_apis.c"
+        },
+        {
+          "line": 368,
+          "path": "source/WanManager/wanmgr_main.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "_DEBUG": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 19,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_main.c"
+      ],
+      "locations": [
+        {
+          "line": 1244,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 221,
+          "path": "source/WanManager/wanmgr_main.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "_DT_WAN_Manager_Enable_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 1285,
+      "files": [
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_internal.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 40,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 334,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 373,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 482,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 586,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 702,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 710,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 725,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 162,
+          "path": "source/WanManager/wanmgr_dhcpv6_internal.c"
+        },
+        {
+          "line": 1646,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2607,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2699,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2988,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 4094,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 5205,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 637,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 706,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 81,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 642,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 833,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 20
+    },
+    "_HUB4_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 170,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c",
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_dhcpv4_apis.c",
+        "source/WanManager/wanmgr_dhcpv6_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 844,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 1087,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 669,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_utils.c"
+        },
+        {
+          "line": 665,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 949,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1054,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 874,
+          "path": "source/WanManager/wanmgr_dhcpv4_apis.c"
+        },
+        {
+          "line": 496,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 777,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 794,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 2027,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 628,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 730,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 771,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1474,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 15
+    },
+    "_PLATFORM_RASPBERRYPI_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 166,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/WanManager/wanmgr_data.c",
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_policy_auto_impl.c"
+      ],
+      "locations": [
+        {
+          "line": 40,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c"
+        },
+        {
+          "line": 43,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 347,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 461,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 470,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 478,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 1199,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 43,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 428,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 584,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 593,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 601,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 1795,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 28,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 449,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1564,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 1687,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1873,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1944,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 120,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 1140,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 21
+    },
+    "_RDKB_GLOBAL_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 154,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 844,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 924,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 1087,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 1164,
+          "path": "source/TR-181/middle_layer_src/wanmgr_rdkbus_apis.c"
+        },
+        {
+          "line": 1687,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1688,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1873,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1874,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1928,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1944,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1945,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 2008,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1266,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 219,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 220,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 628,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 730,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 771,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 18
+    },
+    "_SCER11BEL_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 2,
+      "files": [
+        "source/WanManager/wanmgr_policy_autowan_impl.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 481,
+          "path": "source/WanManager/wanmgr_policy_autowan_impl.c"
+        },
+        {
+          "line": 1474,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "_SR213_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 2,
+      "files": [
+        "source/WanManager/wanmgr_interface_sm.c"
+      ],
+      "locations": [
+        {
+          "line": 2027,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "_WNXL11BWL_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 1,
+      "files": [
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 1474,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 1
+    },
+    "_XB6_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 394,
+      "files": [
+        "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c",
+        "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c",
+        "source/WanManager/wanmgr_controller.c",
+        "source/WanManager/wanmgr_data.c",
+        "source/WanManager/wanmgr_dhcp_legacy_apis.c",
+        "source/WanManager/wanmgr_interface_sm.c",
+        "source/WanManager/wanmgr_net_utils.c",
+        "source/WanManager/wanmgr_policy_auto_impl.c",
+        "source/WanManager/wanmgr_sysevents.c"
+      ],
+      "locations": [
+        {
+          "line": 40,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_dslite_apis.c"
+        },
+        {
+          "line": 43,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 347,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 461,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 470,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 478,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 1199,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_apis.c"
+        },
+        {
+          "line": 43,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 428,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 584,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 593,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 601,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 1795,
+          "path": "source/TR-181/middle_layer_src/wanmgr_dml_iface_v2_apis.c"
+        },
+        {
+          "line": 57,
+          "path": "source/WanManager/wanmgr_controller.c"
+        },
+        {
+          "line": 28,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 449,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1263,
+          "path": "source/WanManager/wanmgr_data.c"
+        },
+        {
+          "line": 1564,
+          "path": "source/WanManager/wanmgr_dhcp_legacy_apis.c"
+        },
+        {
+          "line": 840,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1054,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1687,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1873,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1944,
+          "path": "source/WanManager/wanmgr_interface_sm.c"
+        },
+        {
+          "line": 1213,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1266,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 1330,
+          "path": "source/WanManager/wanmgr_net_utils.c"
+        },
+        {
+          "line": 120,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 298,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 586,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 687,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 847,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 1140,
+          "path": "source/WanManager/wanmgr_policy_auto_impl.c"
+        },
+        {
+          "line": 56,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 219,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 614,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 683,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        },
+        {
+          "line": 1014,
+          "path": "source/WanManager/wanmgr_sysevents.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 37
+    },
+    "_XF3_PRODUCT_REQ_": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 12,
+      "files": [
+        "source/WanManager/wanmgr_dhcpv6_apis.c"
+      ],
+      "locations": [
+        {
+          "line": 780,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        },
+        {
+          "line": 797,
+          "path": "source/WanManager/wanmgr_dhcpv6_apis.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    },
+    "__GNUC__": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "controlled_loc": 11,
+      "files": [
+        "source/WanManager/wanmgr_main.c"
+      ],
+      "locations": [
+        {
+          "line": 52,
+          "path": "source/WanManager/wanmgr_main.c"
+        },
+        {
+          "line": 175,
+          "path": "source/WanManager/wanmgr_main.c"
+        }
+      ],
+      "owner": "",
+      "reason": "",
+      "status": "pending",
+      "uses": 2
+    }
+  },
+  "metrics": {
+    "category_loc": {
+      "customer": 0,
+      "generic_feature": 0,
+      "mixed": 0,
+      "platform": 0,
+      "product_prd": 0,
+      "test_debug": 0,
+      "toolchain": 0,
+      "unreviewed": 14664
+    },
+    "file_count": 49,
+    "flag_loc": 14664,
+    "flag_pct": 34.78,
+    "flag_uses": 725,
+    "flags": {
+      "AUTOWAN_ENABLE": 1,
+      "CISCO_CONFIG_DHCPV6_PREFIX_DELEGATION": 11,
+      "CORE_NET_LIB": 2,
+      "COSA_DHCPV4_ROLLBACK_TEST": 5,
+      "COSA_DHCPV6_ROLLBACK_TEST": 3,
+      "DHCPV6_PREFIX_FIX": 3,
+      "DUID_UUID_ENABLE": 1,
+      "DYNAMIC_CONFIGURE_PPP_LOWERLAYER": 1,
+      "ENABLE_FEATURE_TELEMETRY2_0": 24,
+      "ENABLE_SD_NOTIFY": 2,
+      "ENABLE_WANMODECHANGE_NOREBOOT": 1,
+      "FEATURE_464XLAT": 9,
+      "FEATURE_802_1P_COS_MARKING": 13,
+      "FEATURE_DSLITE_V2": 32,
+      "FEATURE_DSLITE_V2_DUALSTACK_SUPPORT": 5,
+      "FEATURE_IPOE_HEALTH_CHECK": 17,
+      "FEATURE_MAPE": 17,
+      "FEATURE_MAPT": 55,
+      "FEATURE_MAPT_DEBUG": 25,
+      "FEATURE_RDKB_AUTO_PORT_SWITCH": 1,
+      "FEATURE_RDKB_CONFIGURABLE_WAN_INTERFACE": 20,
+      "FEATURE_RDKB_DHCP_MANAGER": 19,
+      "FEATURE_RDKB_INTER_DEVICE_MANAGER": 2,
+      "FEATURE_RDKB_LED_MANAGER": 2,
+      "FEATURE_SUPPORT_MAPT_NAT46": 23,
+      "FEATURE_TAD_HEALTH_CHECK": 50,
+      "INCLUDE_BREAKPAD": 2,
+      "INTEL_PUMA7": 19,
+      "IVI_KERNEL_SUPPORT": 7,
+      "IVI_MULTI_BRIDGE_SUPPORT": 3,
+      "LAN_MGR_SUPPORT": 4,
+      "LTE_USB_FEATURE_ENABLED": 1,
+      "MAPT_NAT46_FTP_ACTIVE_MODE": 3,
+      "MAPT_UNIFICATION_ENABLED": 3,
+      "MULTILAN_FEATURE": 5,
+      "NAT46_KERNEL_SUPPORT": 13,
+      "NTP_STATUS_SYNC_EVENT": 3,
+      "RBUS_BUILD_FLAG_ENABLE": 33,
+      "RBUS_WAN_IP": 1,
+      "RDKB_EXTENDER_ENABLED": 5,
+      "SNMPV3_ENABLED": 2,
+      "WAN_DB_USAGE_BY_SYSCFG": 2,
+      "WAN_ENABLE_STANDBY": 4,
+      "WAN_FAILOVER_SUPPORTED": 39,
+      "WAN_MANAGER_SELECTION_SCAN_TIMEOUT_DISABLE": 1,
+      "WAN_MANAGER_UNIFICATION_ENABLED": 46,
+      "_BCI_FEATURE_REQ": 2,
+      "_BUILD_ANDROID": 2,
+      "_CBR2_PRODUCT_REQ_": 37,
+      "_CBR_PRODUCT_REQ_": 3,
+      "_COSA_BCM_ARM_": 7,
+      "_COSA_BCM_MIPS_": 3,
+      "_COSA_INTEL_XB3_ARM_": 6,
+      "_COSA_QCA_ARM_": 2,
+      "_COSA_SIM_": 2,
+      "_DEBUG": 2,
+      "_DT_WAN_Manager_Enable_": 20,
+      "_HUB4_PRODUCT_REQ_": 15,
+      "_PLATFORM_RASPBERRYPI_": 21,
+      "_RDKB_GLOBAL_PRODUCT_REQ_": 18,
+      "_SCER11BEL_PRODUCT_REQ_": 2,
+      "_SR213_PRODUCT_REQ_": 1,
+      "_WNXL11BWL_PRODUCT_REQ_": 1,
+      "_XB6_PRODUCT_REQ_": 37,
+      "_XF3_PRODUCT_REQ_": 2,
+      "__GNUC__": 2
+    },
+    "generic_loc": 27493,
+    "generic_pct": 65.22,
+    "max_depth": 4,
+    "other_conditional_loc": 0,
+    "other_conditional_pct": 0.0,
+    "total_loc": 42157,
+    "unique_flags": 66
+  },
+  "schema_version": 1
+}
