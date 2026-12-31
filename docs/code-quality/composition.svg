@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="790" viewBox="0 0 1600 790" role="img">
-<title>Source composition &amp; owner review</title><desc>Current production C only | Headers and tests excluded | Percentages use actual counts</desc>
+<title>Source composition &amp; owner review</title><desc>Configured production C scope | Headers excluded | Percentages use actual counts</desc>
 <rect width="1600" height="790" rx="24" fill="#f8faff"/>
 <path d="M24 4 H1576" stroke="#7c3aed" stroke-width="8"/>
 <g font-family="system-ui, sans-serif">
 <text x="60" y="64" font-size="38" fill="#172554" text-anchor="start" font-weight="bold">Source composition &amp; owner review</text>
-<text x="60" y="105" font-size="23" fill="#475569" text-anchor="start" font-weight="normal">Current production C only | Headers and tests excluded | Percentages use actual counts</text>
+<text x="60" y="105" font-size="23" fill="#475569" text-anchor="start" font-weight="normal">Configured production C scope | Headers excluded | Percentages use actual counts</text>
 <circle cx="400" cy="360" r="185" fill="#e2e8f0"/>
 <path d="M400 360 L400.000 175.000 A185 185 0 1 1 248.872 466.702 Z" fill="#0d9488"><title>Generic / unconditional: 27,493 (65.22%)</title></path>
 <path d="M400 360 L248.872 466.702 A185 185 0 0 1 400.000 175.000 Z" fill="#7c3aed"><title>Named-flag controlled: 14,664 (34.78%)</title></path>

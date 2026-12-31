@@ -6,9 +6,10 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
+from urllib.parse import quote
 
 from charts import churn_bars, composition, monthly_changes, trend
 
@@ -29,21 +30,82 @@ LITERALS_COMMENTS = re.compile(
 TOKENS = re.compile(r'\b(?:0[xX][0-9a-fA-F]+|\d[\w.]*|[A-Za-z_]\w*)\b')
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*\Z", re.ASCII)
 DIRECTIVE = re.compile(r"^\s*#\s*(\w+)(.*)$")
+CONFIG_KEYS = {"schema_version", "project_name", "source_roots", "exclude_dirs", "exclude_paths"}
 
 
 def git(repo, *args):
     return subprocess.run(
-        ["git", "-C", str(repo), *args], check=True, stdout=subprocess.PIPE,
+        ["git", "--literal-pathspecs", "-C", str(repo), *args], check=True, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     ).stdout
 
 
-def eligible(path):
+def load_config(path):
+    if not path.exists():
+        raise ValueError(f"Missing {path}; run collect.py --init for this repository first")
+    config = json.loads(path.read_text())
+    if not isinstance(config, dict) or set(config) != CONFIG_KEYS or config["schema_version"] != SCHEMA:
+        raise ValueError("Invalid configuration keys or schema; see tools/code_quality/README.md")
+    name = config["project_name"]
+    if not isinstance(name, str) or not name.strip() or any(ord(char) < 32 for char in name):
+        raise ValueError("project_name must be a nonempty, single-line string")
+    for key in ("source_roots", "exclude_dirs", "exclude_paths"):
+        values = config[key]
+        if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+            raise ValueError(f"{key} must be a list of relative paths or directory names")
+        for value in values:
+            path_value = PurePosixPath(value)
+            if (
+                not value or path_value.is_absolute() or ".." in path_value.parts
+                or path_value.as_posix() != value or "\\" in value
+                or any(ord(char) < 32 for char in value)
+                or (key == "exclude_dirs" and ("/" in value or value == "."))
+            ):
+                raise ValueError(f"Invalid {key} entry: {value!r}; use normalized repository-relative POSIX paths")
+    if not config["source_roots"]:
+        raise ValueError("source_roots must contain at least one path (use '.' for the repository root)")
+    return config
+
+
+def initialize(repo):
+    config_path = repo / "tools/code_quality/config.json"
+    registry_path = repo / "tools/code_quality/flags.json"
+    output = repo / "docs/code-quality"
+    existing = [
+        path for path in [
+            config_path, registry_path, output / "README.md", output / "history.json",
+            output / "latest.json", *output.glob("*.svg"),
+        ] if path.exists()
+    ]
+    if existing:
+        raise ValueError(
+            "Initialization refuses to overwrite existing configuration, approvals or report data: "
+            + ", ".join(str(path) for path in existing)
+            + ". For a new repository, copy only code, workflow and documentation."
+        )
+    config_path.parent.mkdir(parents=True, exist_ok=True)
+    write_json(config_path, {
+        "schema_version": SCHEMA, "project_name": repo.name, "source_roots": ["."],
+        "exclude_dirs": ["test", "tests", "vendor", "third_party", "build", "generated"],
+        "exclude_paths": [],
+    })
+    write_json(registry_path, {"schema_version": SCHEMA, "flags": {}})
+    print(
+        f"Initialized {config_path} and an empty flag registry. "
+        "Review the source roots/exclusions, then run collect.py without --init to backfill history."
+    )
+
+
+def in_path(path, root):
+    return root == "." or path == root or path.startswith(root + "/")
+
+
+def eligible(path, config):
     parts = Path(path).parts
     return (
-        path.startswith("source/") and path.endswith(".c")
-        and not {"test", "tests"} & set(parts)
-        and path != "source/WanManager/dm_pack_datamodel.c"
+        path.endswith(".c") and any(in_path(path, root) for root in config["source_roots"])
+        and not set(config["exclude_dirs"]) & set(parts[:-1])
+        and not any(in_path(path, excluded) for excluded in config["exclude_paths"])
     )
 
 
@@ -191,20 +253,21 @@ def summarize(parsed, registry):
 
 
 class Collector:
-    def __init__(self, repo, registry):
+    def __init__(self, repo, registry, config):
         self.repo = repo
         self.registry = registry
+        self.config = config
         self.blobs = {}
         self.snapshots = {}
 
     def snapshot(self, commit):
-        records = git(self.repo, "ls-tree", "-r", "-z", commit, "--", "source").split(b"\0")
+        records = git(self.repo, "ls-tree", "-r", "-z", commit, "--", *self.config["source_roots"]).split(b"\0")
         files = []
         for record in filter(None, records):
             info, raw_path = record.split(b"\t", 1)
             mode, kind, blob = info.decode().split()
             path = raw_path.decode()
-            if eligible(path) and kind == "blob" and mode in {"100644", "100755"}:
+            if eligible(path, self.config) and kind == "blob" and mode in {"100644", "100755"}:
                 files.append((path, blob))
         key = tuple(files)
         if key in self.snapshots:
@@ -271,7 +334,7 @@ def daily_commits(records, start, until):
         day += timedelta(days=1)
 
 
-def churn(repo, records, until, paths):
+def churn(repo, records, until, paths, config):
     stats = {
         path: {"commits_30d": 0, "commits_90d": 0, "commits_365d": 0,
                "added_365d": 0, "deleted_365d": 0, "last_changed": None}
@@ -287,7 +350,7 @@ def churn(repo, records, until, paths):
                 if previous else
                 ["diff-tree", "--root", "--no-commit-id", "-r", "--numstat", "-z", "--no-renames", commit]
             )
-            for record in filter(None, git(repo, *args, "--", "source").split(b"\0")):
+            for record in filter(None, git(repo, *args, "--", *config["source_roots"]).split(b"\0")):
                 added, deleted, raw_path = record.decode().split("\t", 2)
                 if raw_path not in stats:
                     continue
@@ -304,11 +367,12 @@ def churn(repo, records, until, paths):
     return stats
 
 
-def fingerprint(registry):
+def fingerprint(registry, config):
     # New pending inventory entries do not alter the measurement policy.
     policy = {name: entry for name, entry in registry["flags"].items() if entry != PENDING}
+    scope = {key: config[key] for key in ("source_roots", "exclude_dirs", "exclude_paths")}
     return hashlib.sha256(
-        Path(__file__).read_bytes() + json.dumps(policy, sort_keys=True).encode(),
+        Path(__file__).read_bytes() + json.dumps({"flags": policy, "scope": scope}, sort_keys=True).encode(),
     ).hexdigest()
 
 
@@ -329,7 +393,8 @@ def table(headers, rows):
 
 
 def file_link(path):
-    return f"[{Path(path).name}](../../{path})"
+    name = Path(path).name.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+    return f"[{name}](../../{quote(path, safe='/')})"
 
 
 def report(latest, history, output):
@@ -355,11 +420,12 @@ def report(latest, history, output):
     tangled = sorted(files, key=lambda row: (-row["max_depth"], -row["flag_pct"], row["path"]))[:10]
     quiet = sum(row["churn"]["commits_365d"] == 0 for row in files)
     lines = [
-        "# WAN Manager code-quality dashboard", "",
+        f"# {cell(latest['project_name'])} code-quality dashboard", "",
         f"**As of {latest['date']} (UTC)** | source commit `{latest['commit']}`", "",
         "Generated by [the collector](../../tools/code_quality/collect.py). "
         "Daily measurements, not a quality score or a compiled-build coverage claim.", "",
         "[Counting rules and owner approval](methodology.md) | "
+        "[Repository configuration](../../tools/code_quality/config.json) | "
         "[Flag registry](../../tools/code_quality/flags.json) | "
         "[Daily data](history.json) | [Detailed current data](latest.json)", "",
         "## At a glance", "",
@@ -368,7 +434,7 @@ def report(latest, history, output):
         "no GitHub Pages site, JavaScript or external chart service is needed.", "",
         "<details><summary>Exact current metrics and counting definitions</summary>", "",
         table(["Metric", "Value"], [
-            ("Production C files (headers/tests excluded)", metrics["file_count"]),
+            ("In-scope production C files (headers excluded)", metrics["file_count"]),
             ("Nonblank, noncomment logical source lines", metrics["total_loc"]),
             ("Generic / unconditional lines", f"{metrics['generic_loc']} ({metrics['generic_pct']}%)"),
             ("Named-flag-controlled lines", f"{metrics['flag_loc']} ({metrics['flag_pct']}%)"),
@@ -380,6 +446,8 @@ def report(latest, history, output):
         "**Generic means outside every preprocessor conditional**, not product-independent semantics. "
         "Both branches count as source; directives do not. A generic-feature flag still controls conditional code. "
         "Candidates include compiler and local macros until an owner explicitly classifies or excludes them.", "",
+        "The repository configuration selects source roots and exclusions. These same scope rules "
+        "apply to current metrics, every historical snapshot, and file-change rankings.", "",
         "</details>", "",
         "### Owner-confirmed classification", "",
         "Product/PRD and customer categories are **unknown until reviewed**, not inferred from flag names. "
@@ -461,7 +529,7 @@ def report(latest, history, output):
         "All source locations and owner rationales are available in the detailed JSON.", "",
         table(["Flag (first reference)", "Uses", "Files", "Controlled lines", "Status", "Category", "Owner / approval"], [
             (
-                f"[`{name}`](../../{entry['locations'][0]['path']}#L{entry['locations'][0]['line']})"
+                f"[`{name}`](../../{quote(entry['locations'][0]['path'], safe='/')}#L{entry['locations'][0]['line']})"
                 if entry["locations"] else f"`{name}`",
                 entry["uses"], len(entry["files"]), entry["controlled_loc"], entry["status"],
                 entry["category"], f"{entry['owner']} {entry['approved_on']}".strip() or "Pending",
@@ -477,8 +545,8 @@ def report(latest, history, output):
         "3. **Add a supported-build matrix and coverage per configuration.** Measure which conditional "
         "branches actually compile and execute, plus compiler-warning and sanitizer trends. Static source "
         "share cannot establish shipped-code share or test coverage.",
-        "4. **Track static-analysis findings by severity and age.** Reuse native-build/Coverity results "
-        "and add CodeQL results if available; show new/fixed findings rather than treating scan counts as quality.",
+        "4. **Track static-analysis findings by severity and age.** Reuse existing analysis jobs "
+        "(for example Coverity or CodeQL); show new/fixed findings rather than treating scan counts as quality.",
         "5. **Measure function complexity, duplication and size.** Combine those results with churn "
         "to rank maintainability work. Conditional nesting here is not cyclomatic complexity.",
         f"6. **Review dormant code deliberately.** {quiet} current files have zero yearly changes. "
@@ -500,9 +568,13 @@ def report(latest, history, output):
 def collect(repo, ref, registry_path, output, until):
     if git(repo, "rev-parse", "--is-shallow-repository").decode().strip() == "true":
         raise ValueError("Full history required; run git fetch --unshallow or use fetch-depth: 0")
+    config = load_config(repo / "tools/code_quality/config.json")
     registry = load_registry(registry_path)
-    policy = fingerprint(registry)
+    policy = fingerprint(registry, config)
     records = ancestry(repo, ref)
+    repository_root = records[0][1]
+    if registry.get("repository_root", repository_root) != repository_root:
+        raise ValueError("Flag registry belongs to a different Git history; initialize a fresh registry for this repository")
     requested_start = until - timedelta(days=729)
     existing = {}
     history_path = output / "history.json"
@@ -510,31 +582,39 @@ def collect(repo, ref, registry_path, output, until):
         saved = json.loads(history_path.read_text())
         if saved.get("schema_version") != SCHEMA:
             raise ValueError("Unsupported history schema; migrate or explicitly regenerate the data")
+        if saved.get("repository_root", repository_root) != repository_root:
+            raise ValueError("Report belongs to a different Git history; do not copy another repository's generated data")
         if date.fromisoformat(saved["days"][-1]["date"]) > until:
             raise ValueError("Refusing to truncate history with an earlier --until date")
         requested_start = min(requested_start, date.fromisoformat(saved["requested_start"]))
         if saved["policy_fingerprint"] == policy:
             existing = {row["date"]: row for row in saved["days"]}
-    collector = Collector(repo, registry)
+    collector = Collector(repo, registry, config)
+    selected = list(daily_commits(records, requested_start, until))
+    if not selected:
+        raise ValueError("No commits available on or before report date")
+    current = collector.snapshot(selected[-1][1])
+    if not current["files"]:
+        raise ValueError("No eligible C files at the report date; check source_roots and exclusions in tools/code_quality/config.json")
     days = []
-    for day, commit in daily_commits(records, requested_start, until):
+    for day, commit in selected:
         old = existing.get(day)
         if old and old["commit"] == commit:
             row = old
         else:
             row = {"date": day, "commit": commit, **collector.snapshot(commit)["metrics"]}
         days.append(row)
-    if not days:
-        raise ValueError("No commits available on or before report date")
-    current = collector.snapshot(days[-1]["commit"])
     discovered = set(current["flags"])
     for row in days:
         discovered.update(row["flags"])
     for name in sorted(discovered):
         registry["flags"].setdefault(name, dict(PENDING))
-    stats = churn(repo, records, until, [item["path"] for item in current["files"]])
+    stats = churn(repo, records, until, [item["path"] for item in current["files"]], config)
+    registry["repository_root"] = repository_root
     latest = {
         "schema_version": SCHEMA, "date": until.isoformat(),
+        "project_name": config["project_name"], "configuration": config,
+        "repository_root": repository_root,
         "commit": days[-1]["commit"], "metrics": current["metrics"],
         "files": [{**item, "churn": stats[item["path"]]} for item in current["files"]],
         "flags": {
@@ -549,6 +629,7 @@ def collect(repo, ref, registry_path, output, until):
     }
     history = {
         "schema_version": SCHEMA, "policy_fingerprint": policy,
+        "repository_root": repository_root,
         "requested_start": requested_start.isoformat(), "days": days,
     }
     output.mkdir(parents=True, exist_ok=True)
@@ -569,8 +650,16 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--until", type=date.fromisoformat, default=datetime.now(timezone.utc).date())
+    parser.add_argument("--init", action="store_true", help="Create repository configuration and an empty flag registry without overwriting existing data")
     args = parser.parse_args()
     try:
+        args.repo = args.repo.resolve()
+        top_level = Path(git(args.repo, "rev-parse", "--show-toplevel").decode().strip()).resolve()
+        if top_level != args.repo:
+            raise ValueError("--repo must point to the Git repository root")
+        if args.init:
+            initialize(args.repo)
+            return
         collect(
             args.repo, args.ref, args.repo / "tools/code_quality/flags.json",
             args.repo / "docs/code-quality", args.until,

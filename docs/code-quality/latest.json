@@ -1,5 +1,19 @@
 {
   "commit": "07ac9031546154716496cf988671899da665aca3",
+  "configuration": {
+    "exclude_dirs": [
+      "test",
+      "tests"
+    ],
+    "exclude_paths": [
+      "source/WanManager/dm_pack_datamodel.c"
+    ],
+    "project_name": "WAN Manager",
+    "schema_version": 1,
+    "source_roots": [
+      "source"
+    ]
+  },
   "date": "2026-12-31",
   "files": [
     {
@@ -5873,5 +5887,7 @@
     "total_loc": 42157,
     "unique_flags": 66
   },
+  "project_name": "WAN Manager",
+  "repository_root": "584c66a083cb41b605994469abfde30538a55b2b",
   "schema_version": 1
 }

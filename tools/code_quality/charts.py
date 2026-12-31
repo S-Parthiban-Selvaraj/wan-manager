@@ -113,7 +113,7 @@ def trend(rows, key, title, color, path, percentage=False):
 def composition(metrics, statuses, path):
     svg = canvas(
         "Source composition & owner review",
-        "Current production C only | Headers and tests excluded | Percentages use actual counts",
+        "Configured production C scope | Headers excluded | Percentages use actual counts",
         790,
     )
     groups = (

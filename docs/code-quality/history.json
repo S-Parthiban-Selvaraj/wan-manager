@@ -66743,7 +66743,8 @@
       "unique_flags": 66
     }
   ],
-  "policy_fingerprint": "0bc5c9449a1649ddd41f1a4ab1eb8933aa66c10bb07300986dbde4e299827afc",
+  "policy_fingerprint": "4255492a76978be606a8b80120abf67910f3048fe4f53e5a22b53df4454d8bdd",
+  "repository_root": "584c66a083cb41b605994469abfde30538a55b2b",
   "requested_start": "2025-01-01",
   "schema_version": 1
 }

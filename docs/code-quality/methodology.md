@@ -3,6 +3,15 @@
 [Dashboard](README.md) | [Collector](../../tools/code_quality/collect.py) |
 [Approval registry](../../tools/code_quality/flags.json)
 
+## Reusing in another repository
+
+Follow the [copy-and-initialize guide](../../tools/code_quality/README.md).
+Copy code, workflow and documentation only, then run `collect.py --init` in the
+destination. Do not copy another component's measurements or approval registry.
+The [repository configuration](../../tools/code_quality/config.json) controls
+the project name, source roots, excluded directory names and excluded paths.
+The supported language remains C (`.c`), with headers always excluded.
+
 ## Running and scheduling
 
 Python 3.10+ and Git are the only dependencies. From the repository root:
@@ -25,7 +34,7 @@ date (or extend it backward when necessary), fill missing days, and refresh the
 current day. Unchanged commit/policy snapshots are reused, and identical source
 blobs are parsed once per run. The same command handles backfill and daily
 updates. There is no expiring Actions cache dependency. Changes to the collector
-or reviewed registry policy recompute the historical series for consistent
+or source-scope configuration or reviewed registry policy recompute the historical series for consistent
 definitions; history uses today's classifications, not past approval claims.
 An earlier `--until` cannot silently truncate existing data.
 
@@ -36,7 +45,8 @@ integration history, not the time a commit was pushed to GitHub; there is no
 reliable historical push-time record in Git. Multiple commits in a day are
 represented by their final state. Rewritten history is reconciled against the
 current first-parent chain. `history.json` records the exact source commit for
-each day.
+each day. Replacing the first-parent root is rejected as a different history,
+preventing accidental reuse of another component's measurements or approvals.
 
 There are **no weekly checkouts**: `git rev-list` enumerates first-parent history,
 `git ls-tree` lists source blobs for a selected revision, and `git cat-file`
@@ -74,11 +84,14 @@ full resolution. Tables and JSON provide the exact accessible values.
 ## GitHub automation
 
 [The workflow](../../.github/workflows/code-quality.yml) runs daily at **04:23 UTC**,
-on relevant pushes to `main`, and manually with `workflow_dispatch`. It tests the
+on pushes to the repository's actual default branch, and manually with
+`workflow_dispatch`. It tests the
 collector before publishing. PRs touching the collector or workflow run tests
 with a read-only token, not the write-enabled publishing job. Daily updates
 commit only report data and newly discovered pending flags; no product code is
-changed. Workflow artifacts are also retained for 90 days.
+changed. Workflow artifacts include the configuration and are retained for 90 days.
+Use **Actions -> Daily code quality -> Run workflow** and select the default
+branch for an on-demand update. Other-branch manual runs test but do not publish.
 
 No GitHub Pages configuration, PAT, third-party service, or RDK build credentials
 are required. The publishing job requests `contents: write` for `GITHUB_TOKEN`.
@@ -90,13 +103,15 @@ GitHub schedules run only from the default branch, can be delayed, and on public
 repositories may be disabled after 60 days of inactivity. Fork workflows may
 initially require enabling in the Actions tab. Check the workflow status and
 report date rather than treating the cron expression as a freshness guarantee.
-This job measures this fork; it does **not** synchronize it with upstream RDK.
+This job measures its checkout; it does **not** synchronize it with upstream.
 
 ## Counting contract
 
-- Include tracked regular production `.c` files below `source/`.
-- Exclude **all headers**, directories named `test` or `tests`, submodules,
-  and the generated `source/WanManager/dm_pack_datamodel.c`.
+- Include tracked regular production `.c` files under the configured source
+  roots. Roots and excluded paths are literal repository-relative paths, not
+  globs. Multiple roots can cover older source locations as well as current ones.
+- Exclude **all headers**, submodules, configured directory names and configured
+  file/directory paths. Review the local configuration for the exact scope.
 - This is a source inventory, including tracked legacy implementations, not the
   files selected by one Makefile or Yocto product configuration.
 - Strip C comments while preserving strings/character literals, and splice
@@ -128,7 +143,8 @@ This job measures this fork; it does **not** synchronize it with upstream RDK.
   macro aliases, expand function macros, parse external header definitions,
   evaluate satisfiability, or prove runtime behavior. Conditional-expression
   identifiers are candidates, not proof of build-system inputs.
-- Unbalanced directives, invalid approval records, shallow history, Git errors
+- Unbalanced directives, invalid configuration/approval records, a current scope
+  with no eligible C files, unrelated-history data, shallow history, Git errors
   and corrupt JSON fail collection explicitly rather than publishing zero data.
 
 ## Owner-confirmed flag registry
@@ -163,8 +179,8 @@ Every reviewed entry requires category, owner, ISO approval date (not in the
 future), and a reason. A pending entry must retain the empty metadata produced
 by discovery. An owner string/date alone is **not authenticated approval**:
 include the confirmation/PR link in the rationale and obtain the designated
-owner's review. The fork owner is assigned to the registry in
-[CODEOWNERS](../../.github/CODEOWNERS). Enable required code-owner review in branch
+owner's review. Assign the registry and configuration to this repository's owners
+in `.github/CODEOWNERS`. Enable required code-owner review in branch
 protection if approval must be enforced; the collector validates metadata, not
 GitHub review identities. Automated pending additions never imply approval.
 

@@ -2,13 +2,15 @@ from datetime import date
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
 from charts import churn_bars, composition, monthly_changes, trend, trend_bounds
-from collect import PENDING, collect, load_registry, scan, summarize
+from collect import PENDING, collect, load_config, load_registry, scan, summarize
 
 
 def registry(**entries):
@@ -191,6 +193,14 @@ class HistoryTests(unittest.TestCase):
         self.registry_path = self.repo / "flags.json"
         self.registry_path.write_text(json.dumps(registry()))
         self.output = self.repo / "report"
+        self.config_path = self.repo / "tools/code_quality/config.json"
+        self.config_path.parent.mkdir(parents=True)
+        self.config = {
+            "schema_version": 1, "project_name": "Test component",
+            "source_roots": ["source"], "exclude_dirs": ["test", "tests"],
+            "exclude_paths": ["source/WanManager/dm_pack_datamodel.c"],
+        }
+        self.config_path.write_text(json.dumps(self.config))
 
     def run_git(self, *args, day=None):
         env = os.environ.copy()
@@ -297,6 +307,127 @@ class HistoryTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValueError, "Full history"):
                 collect(shallow, "HEAD", self.registry_path, self.output, date(2026, 1, 2))
+
+    def test_copied_cli_initializes_another_layout_and_non_main_branch(self):
+        other = self.repo / "portable-example"
+        other.mkdir()
+
+        def run_git(*args, day="2024-12-01"):
+            env = {
+                **os.environ, "GIT_AUTHOR_DATE": f"{day}T12:00:00+00:00",
+                "GIT_COMMITTER_DATE": f"{day}T12:00:00+00:00",
+            }
+            return subprocess.run(
+                ["git", "-C", str(other), *args], env=env, check=True,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            )
+
+        def cli(*args, check=True):
+            return subprocess.run(
+                [sys.executable, "-B", str(other / "tools/code_quality/collect.py"), *args],
+                cwd=self.repo, check=check, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            )
+
+        run_git("init", "-b", "develop")
+        run_git("config", "user.name", "Other Owner")
+        run_git("config", "user.email", "other@example.invalid")
+        tools = other / "tools/code_quality"
+        tools.mkdir(parents=True)
+        for name in ("collect.py", "charts.py"):
+            shutil.copyfile(Path(__file__).with_name(name), tools / name)
+        docs = other / "docs/code-quality"
+        docs.mkdir(parents=True)
+        shutil.copyfile(
+            Path(__file__).resolve().parents[2] / "docs/code-quality/methodology.md",
+            docs / "methodology.md",
+        )
+        cli("--init")
+        self.assertEqual(json.loads((tools / "flags.json").read_text())["flags"], {})
+        config = json.loads((tools / "config.json").read_text())
+        self.assertEqual(config["project_name"], "portable-example")
+        config.update(
+            project_name="Different component", source_roots=["engine & core", "daemon"],
+            exclude_paths=["daemon/skip.c"],
+        )
+        (tools / "config.json").write_text(json.dumps(config))
+        files = {
+            "engine & core/main [unit].c": "#ifdef OTHER_FEATURE\nint feature;\n#endif\n",
+            "daemon/service.c": "int service;\n",
+            "daemon/skip.c": "#ifdef SKIP_FLAG\nint skip;\n#endif\n",
+            "engine & core/vendor/vendor.c": "#ifdef VENDOR_FLAG\nint vendor;\n#endif\n",
+            "engine & core/tests/test.c": "#ifdef TEST_FLAG\nint test;\n#endif\n",
+            "engine & core/header.h": "#ifdef HEADER_FLAG\nint header;\n#endif\n",
+            "outside/ignore.c": "#ifdef OUTSIDE_FLAG\nint outside;\n#endif\n",
+        }
+        for name, content in files.items():
+            target = other / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content)
+        run_git("add", ".")
+        run_git("commit", "-m", "Initial component")
+        (other / "daemon/service.c").write_text("int service = 1;\n")
+        run_git("add", "daemon/service.c")
+        run_git("commit", "-m", "Update service", day="2026-02-01")
+        cli("--until", "2026-12-31")
+        latest = json.loads((docs / "latest.json").read_text())
+        self.assertEqual(latest["metrics"]["flags"], {"OTHER_FEATURE": 1})
+        self.assertEqual(latest["metrics"]["file_count"], 2)
+        self.assertEqual(latest["project_name"], "Different component")
+        by_path = {row["path"]: row for row in latest["files"]}
+        self.assertEqual(by_path["daemon/service.c"]["churn"]["commits_365d"], 1)
+        self.assertEqual(by_path["engine & core/main [unit].c"]["churn"]["commits_365d"], 0)
+        report = (docs / "README.md").read_text()
+        self.assertIn("# Different component code-quality dashboard", report)
+        self.assertIn("../../engine%20%26%20core/main%20%5Bunit%5D.c#L1", report)
+        self.assertNotIn("WAN Manager", report)
+        history = json.loads((docs / "history.json").read_text())
+        self.assertEqual(len(history["days"]), 730)
+        self.assertEqual(history["days"][0]["file_count"], 2)
+
+        config["exclude_paths"].append("daemon/service.c")
+        (tools / "config.json").write_text(json.dumps(config))
+        cli("--until", "2026-12-31")
+        changed = json.loads((docs / "history.json").read_text())
+        self.assertNotEqual(history["policy_fingerprint"], changed["policy_fingerprint"])
+        self.assertTrue(all(row["file_count"] == 1 for row in changed["days"]))
+        saved_registry = (tools / "flags.json").read_bytes()
+        rejected = cli("--init", check=False)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("refuses to overwrite", rejected.stderr)
+        self.assertEqual((tools / "flags.json").read_bytes(), saved_registry)
+
+    def test_invalid_or_empty_source_scope_fails_without_publishing(self):
+        for updates in (
+            {"source_roots": []}, {"source_roots": "../other"},
+            {"source_roots": ["../other"]}, {"source_roots": ["/absolute"]},
+            {"exclude_dirs": ["vendor/nested"]}, {"project_name": ""},
+            {"unknown_setting": True},
+        ):
+            self.config_path.write_text(json.dumps({**self.config, **updates}))
+            with self.subTest(updates=updates), self.assertRaises(ValueError):
+                load_config(self.config_path)
+        self.put("source/main.c", "int main;\n")
+        self.commit("2025-12-01")
+        self.config_path.write_text(json.dumps({**self.config, "source_roots": ["missing"]}))
+        with self.assertRaisesRegex(ValueError, "No eligible C files"):
+            self.collect()
+        self.assertFalse(self.output.exists())
+
+    def test_registry_and_history_cannot_be_reused_for_unrelated_repository(self):
+        self.put("source/main.c", "#ifdef LOCAL\nint local;\n#endif\n")
+        self.commit("2025-12-01")
+        self.registry_path.write_text(json.dumps({**registry(), "repository_root": "0" * 40}))
+        with self.assertRaisesRegex(ValueError, "registry belongs to a different Git history"):
+            self.collect()
+        self.assertFalse(self.output.exists())
+        self.registry_path.write_text(json.dumps(registry()))
+        _, history = self.collect()
+        history["repository_root"] = "0" * 40
+        (self.output / "history.json").write_text(json.dumps(history))
+        previous = self.registry_path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "Report belongs to a different Git history"):
+            self.collect()
+        self.assertEqual(self.registry_path.read_bytes(), previous)
 
 
 if __name__ == "__main__":

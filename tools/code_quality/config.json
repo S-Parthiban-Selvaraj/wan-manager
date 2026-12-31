@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "project_name": "WAN Manager",
+  "source_roots": ["source"],
+  "exclude_dirs": ["test", "tests"],
+  "exclude_paths": ["source/WanManager/dm_pack_datamodel.c"]
+}

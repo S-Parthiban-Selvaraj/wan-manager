@@ -15,6 +15,10 @@ daily GitHub Action, exclusions, counting rules, and suggested next metrics.
 The dashboard includes full-size zoomed trends, doughnut/pie charts, monthly
 change bars, and file-change rankings, all rendered directly in GitHub Markdown.
 
+[Reuse this dashboard in another C repository](tools/code_quality/README.md):
+copy the code/workflow, initialize fresh repository data, and configure the
+source scope. Daily and manual publishing use the destination's default branch.
+
 **These are the mission objectives of the WAN Manager architecture:**
 ===================================================================
 
