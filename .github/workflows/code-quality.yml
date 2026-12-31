@@ -91,7 +91,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/code-quality/README.md docs/code-quality/history.json \
-            docs/code-quality/latest.json docs/code-quality/history.svg tools/code_quality/flags.json
+            docs/code-quality/latest.json docs/code-quality/*.svg tools/code_quality/flags.json
           if git diff --cached --quiet; then
             echo "Metrics are already up to date."
             exit 0

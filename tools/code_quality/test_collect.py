@@ -5,8 +5,10 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
-from collect import Collector, PENDING, collect, load_registry, scan, summarize
+from charts import churn_bars, composition, monthly_changes, trend, trend_bounds
+from collect import PENDING, collect, load_registry, scan, summarize
 
 
 def registry(**entries):
@@ -106,6 +108,78 @@ class SourceTests(unittest.TestCase):
             self.assertEqual(load_registry(path)["flags"]["A"]["status"], "accepted")
 
 
+class ChartTests(unittest.TestCase):
+    def test_zoom_reveals_small_changes_without_interpolation(self):
+        lower, upper, _ = trend_bounds([679, 725])
+        self.assertGreater(lower, 0)
+        self.assertLessEqual(lower, 679)
+        self.assertGreaterEqual(upper, 725)
+        self.assertLess(upper - lower, 100)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "trend.svg"
+            rows = [
+                {"date": "2026-01-01", "flag_uses": 680},
+                {"date": "2026-01-02", "flag_uses": 680},
+                {"date": "2026-01-03", "flag_uses": 725},
+            ]
+            trend(rows, "flag_uses", "Flags & changes", "#2563eb", path)
+            root = ET.parse(path).getroot()
+            self.assertGreaterEqual(int(root.get("width")), 1600)
+            self.assertGreaterEqual(int(root.get("height")), 900)
+            namespace = {"s": "http://www.w3.org/2000/svg"}
+            line = root.find(".//s:path[@stroke='#2563eb']", namespace)
+            self.assertIn("H", line.get("d"))
+            self.assertIn("V", line.get("d"))
+            self.assertNotIn("L", line.get("d"))
+            self.assertEqual(len(root.findall(".//s:circle", namespace)), 2)
+            labels = " ".join(root.itertext())
+            self.assertIn("ZOOMED Y-AXIS", labels)
+            self.assertIn("1 days with a change", labels)
+            self.assertIn("+45 uses", labels)
+
+    def test_constant_boundary_and_single_day_series(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "single.svg"
+            for value in (0, 100):
+                lower, upper, _ = trend_bounds([value, value], percentage=True)
+                self.assertLess(lower, upper)
+                self.assertLessEqual(lower, value)
+                self.assertGreaterEqual(upper, value)
+                self.assertGreaterEqual(lower, 0)
+                self.assertLessEqual(upper, 100)
+                trend([{"date": "2026-01-01", "generic_pct": value}],
+                      "generic_pct", "Generic", "#0d9488", path, percentage=True)
+                ET.parse(path)
+                self.assertNotIn("nan", path.read_text().lower())
+
+    def test_empty_and_fully_pending_pies_and_empty_churn(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "pie.svg"
+            metrics = {"generic_loc": 0, "flag_loc": 0, "other_conditional_loc": 0}
+            for pending in (0, 5):
+                composition(metrics, {"pending": pending, "accepted": 0, "deprecated": 0}, path)
+                labels = " ".join(ET.parse(path).getroot().itertext())
+                self.assertIn("NO DATA", labels)
+                self.assertIn("0 / 0.00%", labels)
+                if pending:
+                    self.assertIn("5 / 100.00%", labels)
+            churn_bars([], path)
+            ET.parse(path)
+
+    def test_monthly_bars_do_not_count_baseline_and_preserve_both_directions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "changes.svg"
+            monthly_changes([
+                {"date": "2026-01-01", "flag_uses": 800},
+                {"date": "2026-01-02", "flag_uses": 810},
+                {"date": "2026-01-03", "flag_uses": 805},
+            ], path)
+            labels = " ".join(ET.parse(path).getroot().itertext())
+            self.assertIn("2026-01: +10", labels)
+            self.assertIn("2026-01: -5", labels)
+            self.assertNotIn("+800", labels)
+
+
 class HistoryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -147,13 +221,14 @@ class HistoryTests(unittest.TestCase):
         self.put("source/ignored.h", "#ifndef HEADER_GUARD\n#define HEADER_GUARD\n#ifdef HEADER_FLAG\nint h;\n#endif\n#endif\n")
         self.put("source/test/test.c", "#ifdef TEST_FLAG\nint test;\n#endif\n")
         self.put("source/WanManager/dm_pack_datamodel.c", "#ifdef GENERATED_FLAG\nint x;\n#endif\n")
-        baseline = self.commit("2025-12-01")
+        baseline = self.commit("2024-12-01")
         self.put("source/main.c", "int base;\n#ifdef B\nint b;\n#endif\n")
         changed = self.commit("2026-01-02")
         latest, history = self.collect()
-        self.assertEqual(len(history["days"]), 365)
+        self.assertEqual(len(history["days"]), 730)
+        self.assertEqual(history["days"][0]["date"], "2025-01-01")
         self.assertEqual(history["days"][0]["commit"], baseline)
-        self.assertEqual(history["days"][1]["commit"], changed)
+        self.assertEqual(history["days"][366]["commit"], changed)
         self.assertEqual(latest["metrics"]["flags"], {"B": 1})
         self.assertEqual(latest["metrics"]["total_loc"], 3)
         self.assertEqual(set(latest["flags"]), {"A", "B"})
@@ -165,10 +240,19 @@ class HistoryTests(unittest.TestCase):
         self.collect()
         self.assertEqual(before, {path.name: path.read_bytes() for path in self.output.iterdir()})
 
+        # Simulate the previous one-year data format without discarding its rows.
+        year_rows = history["days"][-365:]
+        legacy = {**history, "requested_start": "2026-01-01", "days": year_rows}
+        (self.output / "history.json").write_text(json.dumps(legacy))
+        _, extended = self.collect()
+        self.assertEqual(len(extended["days"]), 730)
+        self.assertEqual(extended["days"][-365:], year_rows)
+        self.assertEqual(extended["days"][0]["commit"], baseline)
+
         self.put("source/main.c", "#ifdef C\nint c;\n#endif\n")
         self.commit("2027-01-01")
         latest, history = self.collect("2027-01-02")
-        self.assertEqual(len(history["days"]), 367)
+        self.assertEqual(len(history["days"]), 732)
         self.assertEqual(history["days"][0]["commit"], baseline)
         self.assertEqual(history["days"][-2]["flags"], {"C": 1})
         self.assertEqual(history["days"][-1]["flags"], {"C": 1})

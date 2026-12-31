@@ -3,10 +3,17 @@
 ## Daily code-quality report
 
 [View the Markdown dashboard](docs/code-quality/README.md) for source-only build
-flag usage, generic/conditional code percentages, a one-year daily backfill,
+flag usage, generic/conditional code percentages, a two-year daily backfill,
 owner-reviewed flag classifications, and high/low file-change frequency.
 [Methodology and owner approval](docs/code-quality/methodology.md) explain the
 daily GitHub Action, exclusions, counting rules, and suggested next metrics.
+
+[![Current code composition and owner review](docs/code-quality/composition.svg)](docs/code-quality/README.md)
+
+[![Two-year daily build-flag usage](docs/code-quality/history.svg)](docs/code-quality/README.md#two-year-daily-history)
+
+The dashboard includes full-size zoomed trends, doughnut/pie charts, monthly
+change bars, and file-change rankings, all rendered directly in GitHub Markdown.
 
 **These are the mission objectives of the WAN Manager architecture:**
 ===================================================================

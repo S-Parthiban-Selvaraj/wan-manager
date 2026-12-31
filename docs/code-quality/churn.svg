@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<title>Change hotspots | most frequently changed files</title><desc>First-parent integration commits in the last 365 days | 18 of 49 current files had zero changes</desc>
+<rect width="1600" height="900" rx="24" fill="#f8faff"/>
+<path d="M24 4 H1576" stroke="#7c3aed" stroke-width="8"/>
+<g font-family="system-ui, sans-serif">
+<text x="60" y="64" font-size="38" fill="#172554" text-anchor="start" font-weight="bold">Change hotspots | most frequently changed files</text>
+<text x="60" y="105" font-size="23" fill="#475569" text-anchor="start" font-weight="normal">First-parent integration commits in the last 365 days | 18 of 49 current files had zero changes</text>
+<text x="615" y="199" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_interface_sm.c</text>
+<rect x="635" y="170" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="170" width="800.00" height="40" rx="8" fill="#2563eb"/>
+<text x="1450.0" y="199" font-size="24" fill="#2563eb" text-anchor="start" font-weight="bold">21</text>
+<text x="615" y="259" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_rdkbus_apis.c</text>
+<rect x="635" y="230" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="230" width="457.14" height="40" rx="8" fill="#7c3aed"/>
+<text x="1107.142857142857" y="259" font-size="24" fill="#7c3aed" text-anchor="start" font-weight="bold">12</text>
+<text x="615" y="319" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_dhcp_event_handler.c</text>
+<rect x="635" y="290" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="290" width="419.05" height="40" rx="8" fill="#0891b2"/>
+<text x="1069.047619047619" y="319" font-size="24" fill="#0891b2" text-anchor="start" font-weight="bold">11</text>
+<text x="615" y="379" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_net_utils.c</text>
+<rect x="635" y="350" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="350" width="419.05" height="40" rx="8" fill="#ea580c"/>
+<text x="1069.047619047619" y="379" font-size="24" fill="#ea580c" text-anchor="start" font-weight="bold">11</text>
+<text x="615" y="439" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_dhcpv6_apis.c</text>
+<rect x="635" y="410" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="410" width="342.86" height="40" rx="8" fill="#db2777"/>
+<text x="992.8571428571429" y="439" font-size="24" fill="#db2777" text-anchor="start" font-weight="bold">9</text>
+<text x="615" y="499" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_utils.c</text>
+<rect x="635" y="470" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="470" width="228.57" height="40" rx="8" fill="#0d9488"/>
+<text x="878.5714285714286" y="499" font-size="24" fill="#0d9488" text-anchor="start" font-weight="bold">6</text>
+<text x="615" y="559" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_map_apis.c</text>
+<rect x="635" y="530" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="530" width="190.48" height="40" rx="8" fill="#2563eb"/>
+<text x="840.4761904761905" y="559" font-size="24" fill="#2563eb" text-anchor="start" font-weight="bold">5</text>
+<text x="615" y="619" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_data.c</text>
+<rect x="635" y="590" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="590" width="190.48" height="40" rx="8" fill="#7c3aed"/>
+<text x="840.4761904761905" y="619" font-size="24" fill="#7c3aed" text-anchor="start" font-weight="bold">5</text>
+<text x="615" y="679" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_main.c</text>
+<rect x="635" y="650" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="650" width="190.48" height="40" rx="8" fill="#0891b2"/>
+<text x="840.4761904761905" y="679" font-size="24" fill="#0891b2" text-anchor="start" font-weight="bold">5</text>
+<text x="615" y="739" font-size="22" fill="#172554" text-anchor="end" font-weight="normal">wanmgr_sysevents.c</text>
+<rect x="635" y="710" width="800" height="40" rx="8" fill="#e2e8f0"/>
+<rect x="635" y="710" width="190.48" height="40" rx="8" fill="#ea580c"/>
+<text x="840.4761904761905" y="739" font-size="24" fill="#ea580c" text-anchor="start" font-weight="bold">5</text>
+<text x="60" y="825" font-size="23" fill="#475569" text-anchor="start" font-weight="normal">Bar lengths start at zero. Colors distinguish files, not severity. See the tables for 30/90-day counts and quiet files.</text>
+<text x="60" y="865" font-size="23" fill="#475569" text-anchor="start" font-weight="normal">High churn is a review signal, not proof of poor quality. Historical path renames are not followed.</text>
+</g></svg>

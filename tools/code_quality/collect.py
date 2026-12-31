@@ -5,11 +5,12 @@ import argparse
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 import hashlib
-import html
 import json
 from pathlib import Path
 import re
 import subprocess
+
+from charts import churn_bars, composition, monthly_changes, trend
 
 
 SCHEMA = 1
@@ -315,46 +316,6 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
-def chart(rows, path):
-    panels = (
-        ("Flag uses (distinct symbol per conditional directive)", [("flag_uses", "#0969da")]),
-        ("Unique conditional flag candidates", [("unique_flags", "#8250df")]),
-        ("Source share (%)", [("generic_pct", "#1a7f37"), ("flag_pct", "#bc4c00"),
-                              ("other_conditional_pct", "#57606a")]),
-    )
-    svg = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img">',
-        '<title>Daily source conditional-compilation history</title>',
-        '<desc>Three independently scaled charts. Tabular values are in the Markdown report and history.json.</desc>',
-        '<rect width="960" height="720" fill="#fff"/>',
-        '<g font-family="sans-serif" font-size="13" fill="#24292f">',
-    ]
-    for index, (title, series) in enumerate(panels):
-        top = 35 + index * 235
-        maximum = 100 if index == 2 else max(1, max(row[key] for row in rows for key, _ in series))
-        svg.append(f'<text x="65" y="{top}">{html.escape(title)}</text>')
-        for tick in range(5):
-            y = top + 25 + 140 * tick / 4
-            value = maximum * (1 - tick / 4)
-            svg.extend([
-                f'<path d="M65 {y} H925" stroke="#d8dee4"/>',
-                f'<text x="5" y="{y + 4}">{value:.1f}</text>',
-            ])
-        for key, color in series:
-            points = " ".join(
-                f"{65 + 860 * i / max(1, len(rows) - 1):.2f},{top + 165 - 140 * row[key] / maximum:.2f}"
-                for i, row in enumerate(rows)
-            )
-            svg.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2"/>')
-        for i in sorted({0, len(rows) // 4, len(rows) // 2, 3 * len(rows) // 4, len(rows) - 1}):
-            x = 65 + 860 * i / max(1, len(rows) - 1)
-            anchor = "start" if i == 0 else "end" if i == len(rows) - 1 else "middle"
-            svg.append(f'<text x="{x}" y="{top + 185}" text-anchor="{anchor}">{rows[i]["date"]}</text>')
-        for i, (key, color) in enumerate(series):
-            svg.append(f'<text x="{65 + i * 280}" y="{top + 205}" fill="{color}">{key}</text>')
-    path.write_text("\n".join(svg + ["</g></svg>\n"]))
-
-
 def cell(value):
     return str(value).replace("|", "\\|").replace("\n", " ").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -379,6 +340,12 @@ def report(latest, history, output):
     pending = sum(entry["status"] == "pending" for entry in active.values())
     accepted = sum(entry["status"] == "accepted" for entry in active.values())
     first, last = history["days"][0], history["days"][-1]
+    changes = [
+        (previous, row) for previous, row in zip(history["days"], history["days"][1:])
+        if previous["flag_uses"] != row["flag_uses"]
+    ]
+    recent = history["days"][-365:]
+    recent_changes = sum(before["flag_uses"] != after["flag_uses"] for before, after in zip(recent, recent[1:]))
     monthly = {}
     for row in history["days"]:
         monthly[row["date"][:7]] = row
@@ -395,7 +362,11 @@ def report(latest, history, output):
         "[Counting rules and owner approval](methodology.md) | "
         "[Flag registry](../../tools/code_quality/flags.json) | "
         "[Daily data](history.json) | [Detailed current data](latest.json)", "",
-        "## Current source composition", "",
+        "## At a glance", "",
+        "[![Source composition and owner review doughnut charts](composition.svg)](composition.svg)", "",
+        "> Click any chart to open the full-size SVG. Charts render directly in GitHub Markdown; "
+        "no GitHub Pages site, JavaScript or external chart service is needed.", "",
+        "<details><summary>Exact current metrics and counting definitions</summary>", "",
         table(["Metric", "Value"], [
             ("Production C files (headers/tests excluded)", metrics["file_count"]),
             ("Nonblank, noncomment logical source lines", metrics["total_loc"]),
@@ -409,6 +380,7 @@ def report(latest, history, output):
         "**Generic means outside every preprocessor conditional**, not product-independent semantics. "
         "Both branches count as source; directives do not. A generic-feature flag still controls conditional code. "
         "Candidates include compiler and local macros until an owner explicitly classifies or excludes them.", "",
+        "</details>", "",
         "### Owner-confirmed classification", "",
         "Product/PRD and customer categories are **unknown until reviewed**, not inferred from flag names. "
         "A zero below with pending flags does not establish absence.", "",
@@ -418,21 +390,51 @@ def report(latest, history, output):
         ]), "",
         "Category buckets are disjoint: any pending controller makes a line unreviewed; "
         "otherwise multiple confirmed categories make it mixed.", "",
-        "## Daily timeline", "",
+        "## Two-year daily history", "",
         f"{len(history['days'])} daily snapshots, {first['date']} through {last['date']}. "
         f"Flag uses: **{first['flag_uses']} -> {last['flag_uses']}**; "
         f"unique candidates: **{first['unique_flags']} -> {last['unique_flags']}**.", "",
-        "![Daily flag-use, unique-flag and source-share timelines](history.svg)", "",
+        "**How this was collected:** no weekly checkouts. The script reads Git objects "
+        "(`rev-list`, `ls-tree`, `cat-file`) for the last first-parent commit on each UTC day. "
+        f"These {len(history['days'])} dates select {len({row['commit'] for row in history['days']})} distinct "
+        "Git revisions; identical source blobs are parsed once per run. Days without changes carry "
+        "the same values forward. Today's snapshot is provisional.", "",
+        "**Why the old graph looked flat:** its zero-based y-axis compressed small changes, and "
+        "three plots shared one small image. These plots are separate 1600 x 900 SVGs with "
+        "explicitly labeled, zoomed y-axes. Flat stretches still mean unchanged measurements, not missing samples.", "",
+        "### Build-flag use count", "",
+        "[![Two-year daily flag usage with a zoomed y-axis](history.svg)](history.svg)", "",
+        f"The total changed on **{len(changes)} days** across this history. In the latest "
+        f"{len(recent)} snapshots, it ranged from **{min(row['flag_uses'] for row in recent)} "
+        f"to {max(row['flag_uses'] for row in recent)}**, changing on **{recent_changes} days**.", "",
+        "<details><summary>Zoom further: last 365 daily snapshots</summary>", "",
+        "[![Last 365 snapshots of flag usage](recent-usage.svg)](recent-usage.svg)", "",
+        "</details>", "",
+        "### Unique flag candidates", "",
+        "[![Two-year unique flag count with a zoomed y-axis](unique-flags.svg)](unique-flags.svg)", "",
+        "### Generic / unconditional source share", "",
+        "[![Two-year generic code percentage with a zoomed y-axis](source-share.svg)](source-share.svg)", "",
+        "### When the total moved", "",
+        "[![Monthly positive and negative daily net flag changes](monthly-changes.svg)](monthly-changes.svg)", "",
+        "Largest daily net changes (not gross edits; multiple changes in one day can cancel out):", "",
+        table(["Date", "Before", "After", "Uses delta", "Unique delta", "Selected commit"], [
+            (row["date"], previous["flag_uses"], row["flag_uses"],
+             f"{row['flag_uses'] - previous['flag_uses']:+d}",
+             f"{row['unique_flags'] - previous['unique_flags']:+d}", f"`{row['commit'][:12]}`")
+            for previous, row in sorted(changes, key=lambda pair: (-abs(pair[1]["flag_uses"] - pair[0]["flag_uses"]), pair[1]["date"]))[:10]
+        ]), "",
+        "<details><summary>Month-end values and accessible tabular history</summary>", "",
         "Month-end samples (plus first/latest day); the JSON contains every day and per-flag use counts.", "",
         table(["Date", "Uses", "Unique", "Generic %", "Flag-controlled %", "Other %"], [
             (row["date"], row["flag_uses"], row["unique_flags"], row["generic_pct"],
              row["flag_pct"], row["other_conditional_pct"])
             for row in sorted(samples.values(), key=lambda row: row["date"])
-        ]), "",
+        ]), "", "</details>", "",
         "## Change frequency", "",
         "First-parent integration commits touching **current production C paths**, including zero-change files. "
         "30/90/365-day windows end on the report date. Renames are deletion/addition, not identity tracking. "
         "High churn is a review signal; low churn is not proof of quality.", "",
+        "[![Most frequently changed production files](churn.svg)](churn.svg)", "",
     ]
     for title, selected in [("Most frequently changed", high), ("Least frequently changed", low)]:
         lines += [
@@ -452,6 +454,7 @@ def report(latest, history, output):
              row["churn"]["commits_365d"]) for row in tangled
         ]), "",
         "## Flag inventory and acceptance", "",
+        "<details><summary>Expand all flags, source references and owner-review status</summary>", "",
         "Uses count a symbol once per `#if` / `#ifdef` / `#ifndef` / `#elif` directive. "
         "Controlled lines include enclosing and earlier alternative-branch conditions and **overlap between flags**. "
         "Zero-use entries retain historical discoveries/approvals; excluded entries are not in headline flag counts. "
@@ -464,7 +467,7 @@ def report(latest, history, output):
                 entry["category"], f"{entry['owner']} {entry['approved_on']}".strip() or "Pending",
             )
             for name, entry in sorted(flags.items(), key=lambda item: (-item[1]["uses"], item[0]))
-        ]), "",
+        ]), "", "</details>", "",
         "## What to improve or measure next", "",
         f"1. **Resolve the {pending} pending active flag classifications.** Owners should identify supported "
         "product/PRD and customer requirements, record a rationale, and explicitly exclude non-build symbols. "
@@ -485,7 +488,13 @@ def report(latest, history, output):
         "Historical classification uses the current owner policy, not an assertion that approval existed in the past.", "",
     ]
     (output / "README.md").write_text("\n".join(lines))
-    chart(history["days"], output / "history.svg")
+    composition(metrics, Counter(entry["status"] for entry in active.values()), output / "composition.svg")
+    trend(history["days"], "flag_uses", "Build-flag usage | two-year daily history", "#2563eb", output / "history.svg")
+    trend(recent, "flag_uses", "Build-flag usage | last 365 snapshots", "#0891b2", output / "recent-usage.svg")
+    trend(history["days"], "unique_flags", "Unique flag candidates | daily history", "#7c3aed", output / "unique-flags.svg")
+    trend(history["days"], "generic_pct", "Generic / unconditional code share", "#0d9488", output / "source-share.svg", percentage=True)
+    monthly_changes(history["days"], output / "monthly-changes.svg")
+    churn_bars(files, output / "churn.svg")
 
 
 def collect(repo, ref, registry_path, output, until):
@@ -494,7 +503,7 @@ def collect(repo, ref, registry_path, output, until):
     registry = load_registry(registry_path)
     policy = fingerprint(registry)
     records = ancestry(repo, ref)
-    requested_start = until - timedelta(days=364)
+    requested_start = until - timedelta(days=729)
     existing = {}
     history_path = output / "history.json"
     if history_path.exists():
@@ -503,7 +512,7 @@ def collect(repo, ref, registry_path, output, until):
             raise ValueError("Unsupported history schema; migrate or explicitly regenerate the data")
         if date.fromisoformat(saved["days"][-1]["date"]) > until:
             raise ValueError("Refusing to truncate history with an earlier --until date")
-        requested_start = date.fromisoformat(saved["requested_start"])
+        requested_start = min(requested_start, date.fromisoformat(saved["requested_start"]))
         if saved["policy_fingerprint"] == policy:
             existing = {row["date"]: row for row in saved["days"]}
     collector = Collector(repo, registry)

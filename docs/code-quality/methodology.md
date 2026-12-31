@@ -12,14 +12,16 @@ python3 -m unittest discover -s tools/code_quality -p 'test_*.py' -v
 python3 tools/code_quality/collect.py
 ```
 
-The first run backfills **365 daily UTC snapshots** ending today, using the
+The first run backfills **730 daily UTC snapshots (two years)** ending today, using the
 first-parent history of `HEAD`. It needs full history, including the baseline
 commit preceding the first day (`fetch-depth: 0` in Actions). A new repository
 has data only from its first commit; no earlier measurements are invented.
 `--ref` selects another history and `--until YYYY-MM-DD` selects an as-of date.
 Collection reads committed Git blobs, never uncommitted product-source edits.
 
-Later runs preserve the initial start date, fill missing days, and refresh the
+Existing one-year reports are automatically extended backward to the two-year
+baseline without discarding their data. Later runs preserve the initial start
+date (or extend it backward when necessary), fill missing days, and refresh the
 current day. Unchanged commit/policy snapshots are reused, and identical source
 blobs are parsed once per run. The same command handles backfill and daily
 updates. There is no expiring Actions cache dependency. Changes to the collector
@@ -35,6 +37,41 @@ reliable historical push-time record in Git. Multiple commits in a day are
 represented by their final state. Rewritten history is reconciled against the
 current first-parent chain. `history.json` records the exact source commit for
 each day.
+
+There are **no weekly checkouts**: `git rev-list` enumerates first-parent history,
+`git ls-tree` lists source blobs for a selected revision, and `git cat-file`
+reads those blobs directly. The working tree is never switched between old
+versions. The report shows how many daily dates and distinct selected revisions
+were measured; these are different counts. Multiple days can select the same
+revision, and multiple revisions can contain identical production source.
+
+## Reading the visual dashboard
+
+The root README and dashboard embed self-contained SVGs that GitHub renders
+directly. No Pages hosting or chart service is used. Click a chart to open it at
+full resolution. Tables and JSON provide the exact accessible values.
+
+- Trend plots are separate **1600 x 900** images instead of three small panels.
+  Their y-axes are deliberately zoomed to the observed range with padding and
+  explicitly labeled as **not necessarily zero-based**. Read the tick labels,
+  start/latest/net-change cards, and observed range rather than comparing the
+  apparent slope between charts with different scales.
+- Daily step lines do not smooth or interpolate changes. Dots identify changed
+  days and endpoints. Real unchanged periods stay flat, including an entirely
+  constant series. A separate last-365-snapshot detail helps inspect recent moves.
+- Doughnut/pie segments show non-overlapping source-line buckets and current
+  owner-review statuses. A fully pending ring does not imply accepted flags or
+  confirmed product/customer classifications. Zero/empty categories remain in
+  the legends.
+- Monthly bars sum positive and negative **daily net** changes separately,
+  without treating the initial baseline as an addition. They are not gross
+  additions/removals: same-day changes can cancel. Largest-change rows show the
+  selected source commit so the movement can be investigated.
+- File-change bars start at zero and retain the **365-day churn window**;
+  extending the source history does not silently change the churn definition.
+  Colors distinguish series/files, not a good/bad quality score.
+
+## GitHub automation
 
 [The workflow](../../.github/workflows/code-quality.yml) runs daily at **04:23 UTC**,
 on relevant pushes to `main`, and manually with `workflow_dispatch`. It tests the

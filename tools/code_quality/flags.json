@@ -294,6 +294,13 @@
       "reason": "",
       "status": "pending"
     },
+    "SUCCESS": {
+      "approved_on": "",
+      "category": "unreviewed",
+      "owner": "",
+      "reason": "",
+      "status": "pending"
+    },
     "WAN_DB_USAGE_BY_SYSCFG": {
       "approved_on": "",
       "category": "unreviewed",
